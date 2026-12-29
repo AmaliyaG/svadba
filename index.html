@@ -8,135 +8,173 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Свадьба">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="theme-color" content="#d9c8f1" media="(prefers-color-scheme:light)">
-<meta name="theme-color" content="#3a2558" media="(prefers-color-scheme:dark)">
+<meta name="theme-color" content="#f3edfb" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#130c1b" media="(prefers-color-scheme:dark)">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;600&family=Golos+Text:wght@400;500;600&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#17101f);--ink:light-dark(#2b1740,#f3ebfb);--ink2:light-dark(#4f3b69,#d3c4e6);--mute:light-dark(#6d5f7e,#b1a2c2);--field:light-dark(#d9c8f1,#3a2558);--track:light-dark(#f1e9fb,#56397f);--soft:light-dark(#f4f1f8,#231932);--line:light-dark(#e7e0f0,#372a4b);--me:light-dark(#6a3db4,#b890f5);--mom:light-dark(#c93672,#f985ae);--none:light-dark(#877b95,#9c8fac)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;
+--bg:#f3edfb;--card:#fff;--ink:#2b1740;--ink2:#55416d;--mute:#6f6084;--line:#ebe3f5;--field:#d9c8f1;--soft:#f3edfb;--hero:#2b1740;--on:#fff;--on2:#cfbde8;--me:#6a3db4;--mom:#c22f6b;--no:#6f6284;--pink:#ff9cc0;--btn:#2b1740;--onbtn:#fff;--onc:#fff;
+--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--ease:cubic-bezier(.32,.72,0,1);--kb:0px;--vh:100dvh}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#130c1b;--card:#21172e;--ink:#f4ecfc;--ink2:#d0c1e3;--mute:#a999bc;--line:#352847;--field:#3d2a5b;--soft:#2c2040;--hero:#34214e;--me:#b995f7;--mom:#f98ab2;--no:#b3a5c5;--btn:#d9c8f1;--onbtn:#2b1740;--onc:#1d1229}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#130c1b;--card:#21172e;--ink:#f4ecfc;--ink2:#d0c1e3;--mute:#a999bc;--line:#352847;--field:#3d2a5b;--soft:#2c2040;--hero:#34214e;--me:#b995f7;--mom:#f98ab2;--no:#b3a5c5;--btn:#d9c8f1;--onbtn:#2b1740;--onc:#1d1229}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 "Golos Text",-apple-system,"Segoe UI",sans-serif;overflow-x:clip;padding-bottom:calc(92px + env(safe-area-inset-bottom,0px));-webkit-text-size-adjust:100%}
-h1,h2,h3,.num{font-family:Geologica,"Golos Text",-apple-system,sans-serif;font-weight:500;margin:0}
-button,input,textarea,select{font:inherit;color:inherit}
-button{background:none;border:0;padding:0;cursor:pointer;text-align:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-p,ul{margin:0;padding:0}ul{list-style:none}small{font-size:14px}
-:focus-visible{outline:3px solid var(--me);outline-offset:2px;border-radius:8px}
-.wrap{max-width:640px;margin:0 auto;padding-inline:18px}
-.num{font-variant-numeric:tabular-nums;white-space:nowrap}
-.me{--c:var(--me)}.mom{--c:var(--mom)}.no{--c:var(--none)}
+html{-webkit-text-size-adjust:100%;overscroll-behavior-y:none}
+html,body{overscroll-behavior-x:none}#fade{position:fixed;left:0;right:0;bottom:0;height:calc(118px + var(--sb));background:linear-gradient(to top,var(--bg) 42%,transparent);pointer-events:none;z-index:4;opacity:0;transition:opacity .2s}#fab:not([hidden]):not(.off)+#fade{opacity:.94}html.lock{overflow:hidden}#fab.off{transform:translateY(110px);opacity:0;pointer-events:none}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 "Golos Text",-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}
+h1,h2,h3,.n{font-family:Geologica,"Golos Text",-apple-system,sans-serif;font-weight:500}
+.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+button,input,textarea,select{font:inherit;color:inherit;margin:0}
+button{background:none;border:0;padding:0;cursor:pointer;text-align:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block;flex:none}
+:focus-visible{outline:3px solid var(--me);outline-offset:2px;border-radius:10px}
 [hidden]{display:none!important}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.me{--c:var(--me)}.mom{--c:var(--mom)}.no{--c:var(--no)}
+.who{color:var(--c);font-weight:500}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after,::backdrop{animation:none!important;transition:none!important}}
 </style></head><body>
 
 <style>
-.hero{background:var(--field);padding:calc(14px + env(safe-area-inset-top,0px)) 0 22px}
-.top{display:flex;align-items:center;gap:10px}
-.top h1{font-size:22px;font-weight:600;flex:1}
-.top p{color:var(--ink2);font-size:15px}
-.ico{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;flex:none;margin-right:-10px}
-.ico svg{width:24px;height:24px}
-svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block}
-.sum{display:grid;grid-template-columns:minmax(0,132px) minmax(0,1fr);gap:18px;align-items:center;margin-top:4px}
-.sum svg{width:100%;height:auto;stroke-linecap:butt}
-.sum text{fill:var(--ink);stroke:none;font-family:Geologica,"Golos Text",-apple-system,sans-serif;text-anchor:middle}
-.sum p{color:var(--ink2);font-size:15px}
-.sum .big{font-size:clamp(30px,9.4vw,42px);line-height:1.08;font-weight:600;margin-top:2px}
-.sum .rub{font-size:clamp(19px,5.6vw,24px);line-height:1.25;margin-bottom:8px}
-.hint{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;margin-top:14px;padding:9px 14px;border-radius:14px;background:var(--bg);font-size:15px}
-.hint+.hint{margin-top:8px}.hint>span{flex:1}.hint svg{width:18px;height:18px;flex:none}
-.purses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
-.purse{background:var(--soft);border-radius:18px;padding:14px 14px 15px;display:flex;flex-direction:column;align-items:flex-start;width:100%}
-.purse h3{font-size:clamp(15px,4.2vw,17px);white-space:nowrap;color:var(--c);margin-bottom:8px}
-.purse small{color:var(--mute);display:block;margin-top:7px}
-.purse .num{display:block;font-size:18px;line-height:1.25}
-.purse .num+.num{font-size:15px;color:var(--ink2)}
-.purse.no{grid-column:1/-1}.purse.no h3{color:var(--ink);margin:0}.purse.no div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;width:100%}
-.bal{align-items:stretch;gap:20px}.bal small{display:block;color:var(--mute)}.bal .num{display:block;font-size:18px;line-height:1.3}.bal .num+.num{font-size:15px;color:var(--ink2)}
-.sec{margin-top:26px}
-.sec>h2{font-size:20px;margin-bottom:4px}
-.gh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:2px}
-.gh h2{font-size:20px;flex:1}.gh span{color:var(--mute);font-size:14px}
-.it{display:grid;grid-template-columns:44px minmax(0,1fr);border-bottom:1px solid var(--line);align-items:center;margin-left:-8px}
-.it:last-child{border:0}
-.tick{width:44px;min-height:60px;display:grid;place-items:center;color:var(--c)}
-.tick svg{width:28px;height:28px}
-.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;min-height:60px;padding:9px 0;width:100%}
-.row b{font-weight:500;display:block;overflow-wrap:anywhere;line-height:1.25}
-.row small{color:var(--mute);display:block;line-height:1.35;margin-top:2px}
-.row small i{font-style:normal;color:var(--c);font-weight:500}
-.row em{font-style:normal;color:var(--ink);font-weight:600}
-.row .r{text-align:right}.row .r .num{display:block;font-size:16px;line-height:1.25}.row .r .num+.num{font-size:14px;color:var(--mute)}
-.is-done b{color:var(--mute)}.is-done .num{color:var(--mute)}
-.tabs{background:var(--track);margin-top:8px}.set{background:var(--soft);border-radius:18px;padding:2px 14px 4px;margin:8px 0 10px}.set>.row b{font-weight:600}.set ul{border-top:1px solid var(--line)}.set .it{margin-left:-10px}.set .it .row,.set .tick{min-height:54px}
-.gh{align-items:center}.gh .ico svg{width:26px;height:26px}
-.chips{display:flex;gap:8px;overflow-x:auto;margin:12px -18px 0;padding:2px 18px 6px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
-.chips button{flex:none;min-height:44px;padding:0 16px;border-radius:22px;background:var(--bg);font-size:15px}
-.chips [aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.lh{background:var(--field);padding:calc(14px + env(safe-area-inset-top,0px)) 0 10px}
-.note{padding:34px 0;color:var(--mute);text-align:center}
+#bar{position:sticky;top:0;z-index:4;padding-top:var(--st);background:var(--bg)}
+#bar div{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;align-items:center;height:52px;max-width:680px;margin:0 auto;padding:0 8px}
+#bar b{font:600 17px/1 Geologica,"Golos Text",-apple-system,sans-serif;text-align:center;opacity:0;transform:translateY(6px);transition:opacity .2s,transform .2s;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.3}
+#bar.on{box-shadow:0 1px 0 var(--line)}#bar.on b{opacity:1;transform:none}
+.ico{width:48px;height:48px;display:grid;place-items:center;border-radius:50%;transition:background .15s}
+.ico svg{width:25px;height:25px}.ico:active{background:var(--field)}
+main{max-width:680px;margin:0 auto;padding:0 16px calc(112px + var(--sb));min-height:70vh}
+main.enter>*{animation:rise .34s var(--ease) both}main.enter>:nth-child(2){animation-delay:.03s}main.enter>:nth-child(n+3){animation-delay:.06s}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+.h{padding:2px 4px 14px}.h h1{font-size:32px;line-height:1.1;font-weight:600;overflow-wrap:anywhere}.h p{color:var(--ink2);margin-top:5px}
+.note{padding:36px 12px;color:var(--mute);text-align:center}
+.card{background:var(--card);border-radius:22px;overflow:hidden;margin-bottom:12px}
+.sec{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 4px 8px;min-height:52px}
+.sec h2{font-size:20px;font-weight:600}.sec button,.lnk{color:var(--me);font-weight:500;min-height:44px;display:inline-flex;align-items:center;gap:6px}
+.sec .n{color:var(--mute);font-size:14px}
+.pb{height:6px;border-radius:3px;background:var(--soft);overflow:hidden}.pb i{display:block;height:100%;border-radius:3px;background:var(--me);transition:width .4s var(--ease)}
+
+.hero{background:var(--hero);color:var(--on);border-radius:28px;padding:20px 20px 6px;margin-bottom:10px;display:block;width:100%}
+.hero .top{display:grid;grid-template-columns:minmax(0,1fr) 82px;gap:12px;align-items:center}
+.hero svg{width:82px;height:82px;flex:none}
+.hero small{display:block;color:var(--on2);font-size:15px}
+.hero .big{font-size:clamp(33px,10vw,42px);font-weight:600;line-height:1.1;margin-top:3px}
+.hero .rub{font-size:19px;color:var(--on2);margin-top:2px}
+.hero text{fill:#fff;stroke:none;font:600 27px Geologica,"Golos Text",-apple-system,sans-serif;text-anchor:middle}
+.hero .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;border-top:1px solid rgb(255 255 255/.16);margin-top:16px;padding:13px 0 14px}
+.hero .two .n{display:block;font-size:20px;line-height:1.25}.hero .two .n+.n{font-size:15px;color:var(--on2)}
+.hero .bad .n:nth-of-type(1){color:var(--pink)}
+.strip{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:9px 16px;background:var(--card);border-radius:18px;margin-bottom:10px;font-size:15px;line-height:1.3}
+.strip span{flex:1}.strip svg{width:18px;height:18px;color:var(--mute)}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tile{background:var(--card);border-radius:22px;padding:15px 16px 16px;display:flex;flex-direction:column;align-items:stretch;transition:transform .18s var(--ease)}
+.tile:active{transform:scale(.97)}
+.tile>svg{width:26px;height:26px;color:var(--me);margin-bottom:9px}
+.tile b{font:600 18px/1.2 Geologica,"Golos Text",-apple-system,sans-serif}.tile small{color:var(--mute);font-size:14px;margin:2px 0 9px}
+.tile .n{font-size:17px;line-height:1.25;margin-top:10px}.tile .n+.n{font-size:14px;color:var(--mute);margin:0}
+
+.it{display:grid;grid-template-columns:52px minmax(0,1fr);position:relative}
+.it+.it::before,.set>.row+ul::before{content:"";position:absolute;left:52px;right:0;top:0;height:1px;background:var(--line)}
+.set>.row+ul{position:relative}.set>.row+ul::before{left:0}
+.tick{width:52px;min-height:62px;display:grid;place-items:center;color:var(--c)}
+.tick svg{width:28px;height:28px;transition:transform .2s var(--ease)}.tick:active svg{transform:scale(.82)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto 16px;gap:9px;align-items:center;min-height:62px;padding:10px 12px 10px 0;width:100%;transition:background .15s}
+.row:active{background:var(--soft)}
+.row b{font-weight:500;display:block;overflow-wrap:anywhere;line-height:1.27}
+.row small{display:block;color:var(--mute);font-size:14px;line-height:1.35;margin-top:2px}
+.row .r{text-align:right}.row .r .n{display:block;line-height:1.25}.row .r .n+.n{font-size:14px;color:var(--mute)}
+.row>svg{width:16px;height:16px;color:var(--mute);opacity:.6}
+.row em{font-style:normal;font-weight:600;color:var(--mom)}
+.done b,.done .r .n{color:var(--mute)}
+.set>.row{padding-left:16px;min-height:66px}.set>.row b{font:600 17px/1.25 Geologica,"Golos Text",-apple-system,sans-serif}
+.add{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;color:var(--me);font-weight:500;padding-left:14px;border-top:1px solid var(--line);transition:background .15s}
+.add svg{width:24px;height:24px}.add:active{background:var(--soft)}
+.fold{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:6px 4px;font:600 18px/1.2 Geologica,"Golos Text",-apple-system,sans-serif;margin-top:6px}
+.fold span{flex:1}.fold svg{width:18px;height:18px;color:var(--mute);transition:transform .25s var(--ease)}.fold[aria-expanded=true] svg{transform:rotate(90deg)}
+.find{position:relative;margin-bottom:12px}.find svg{position:absolute;left:15px;top:14px;width:22px;height:22px;color:var(--mute)}.find input{padding-left:46px;border-color:transparent;background:var(--card)}
+
+.wal{padding:16px}.wal h3{font-size:17px;font-weight:600;color:var(--c);display:flex;justify-content:space-between;align-items:center;min-height:32px}
+.wal h3 button{color:var(--me);font:500 15px "Golos Text",-apple-system,sans-serif;min-height:44px;padding:0 4px;margin:-6px 0}
+.wal .big{font-size:27px;font-weight:600;line-height:1.15}.wal .big+.n{color:var(--ink2);font-size:16px}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.kv small{color:var(--mute);font-size:14px;display:block}.kv .n{display:block;line-height:1.3}.kv .n+.n{font-size:14px;color:var(--mute)}
+.wal .lnk{margin:8px 0 -8px}
+.opt{padding:14px 16px}.opt+.opt{border-top:1px solid var(--line)}.opt label,.opt .lb{display:block;font-weight:500;margin-bottom:8px}.tip{color:var(--mute);font-size:14px;margin-top:8px}
+.pi{display:grid;grid-template-columns:minmax(0,1fr) 118px;gap:12px;align-items:center;padding:9px 12px 9px 16px;min-height:66px}.pi+.pi{border-top:1px solid var(--line)}
+.pi b{font-weight:500;line-height:1.25;display:block}.pi small{color:var(--mute);font-size:14px}.pi input{text-align:right}
 </style>
-<main id="main"><div class="lh"><div class="wrap top"><h1>Свадьба</h1></div></div><p class="note wrap">Открываю записи...</p></main>
+<header id="bar"><div><button class="ico" id="nav" aria-label="Меню"></button><b id="bt"></b><button class="ico" id="srch" data-act="search" aria-label="Найти покупку"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button></div></header>
+<main id="main"><div class="h"><h1>Свадьба</h1></div><p class="note">Открываю записи...</p></main>
 
 <style>
-.bar{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);padding:6px 10px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
-.bar div{max-width:480px;margin:0 auto;display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
-.bar button{min-height:52px;display:grid;justify-items:center;align-content:center;gap:2px;font-size:13px;color:var(--mute)}
-.bar svg{width:24px;height:24px}.bar [aria-current=page]{color:var(--ink);font-weight:600}
-.bar .plus{width:60px;height:60px;min-height:60px;border-radius:50%;background:var(--ink);color:var(--bg);margin-top:-22px;border:4px solid var(--bg);box-sizing:content-box}
-.bar .plus svg{width:28px;height:28px;stroke-width:2.2}
-#toast{position:fixed;left:16px;right:16px;bottom:calc(98px + env(safe-area-inset-bottom,0px));max-width:480px;margin:0 auto;background:var(--ink);color:var(--bg);border-radius:16px;padding:6px 8px 6px 18px;display:flex;align-items:center;gap:10px;min-height:52px;z-index:9;font-size:15px}
-#toast span{flex:1}#toast button{min-height:40px;padding:0 12px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+#fab{position:fixed;left:0;right:0;margin:0 auto;width:max-content;bottom:calc(18px + var(--sb));height:54px;padding:0 24px 0 18px;border-radius:27px;background:var(--btn);color:var(--onbtn);display:flex;align-items:center;gap:8px;font-weight:600;font-size:17px;z-index:5;box-shadow:0 8px 24px rgb(43 23 64/.32);transition:transform .25s var(--ease),opacity .2s}#fab[hidden]{display:none}
+#fab svg{width:24px;height:24px;stroke-width:2.4}#fab:active{transform:scale(.92)}
+#toast{position:fixed;left:16px;right:16px;bottom:calc(96px + var(--sb));max-width:520px;margin:0 auto;background:var(--btn);color:var(--onbtn);border-radius:18px;padding:6px 8px 6px 18px;display:flex;align-items:center;gap:8px;min-height:54px;z-index:30;font-size:15px;line-height:1.3;animation:rise .3s var(--ease)}
+#toast span{flex:1;padding:6px 0}#toast button{min-height:44px;padding:0 12px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+#scrim{position:fixed;inset:0;background:#1a0c2b;opacity:calc(var(--p,0)*.5);z-index:9;transition:opacity .36s var(--ease);touch-action:none}
+#menu{position:fixed;top:0;bottom:0;left:0;width:min(84vw,330px);z-index:10;background:var(--card);border-radius:0 28px 28px 0;transform:translate3d(calc((var(--p,0) - 1)*104%),0,0);transition:transform .36s var(--ease);overflow-y:auto;overscroll-behavior:contain;will-change:transform;padding:calc(18px + var(--st)) 12px calc(18px + var(--sb));display:flex;flex-direction:column;-webkit-overflow-scrolling:touch}
+.drag #menu,.drag #scrim{transition:none}
+#menu header{display:flex;align-items:center;gap:13px;padding:0 8px 16px}
+#menu header svg{width:58px;height:58px;border-radius:19px;stroke:none}
+#menu header b{font:600 21px/1.2 Geologica,"Golos Text",-apple-system,sans-serif;display:block}#menu header small{color:var(--mute);font-size:15px}
+#menu h2{font:500 14px/1 "Golos Text",-apple-system,sans-serif;color:var(--mute);padding:17px 14px 7px}
+#menu nav button{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:14px;align-items:center;width:100%;min-height:50px;padding:0 14px;border-radius:16px;font-size:17px;transition:background .15s}
+#menu nav button svg{width:24px;height:24px;color:var(--me)}#menu nav button:active{background:var(--soft)}
+#menu nav button i{font-style:normal;color:var(--mute);font-size:15px;font-variant-numeric:tabular-nums}
+#menu nav button i.hot{background:var(--mom);color:var(--card);border-radius:11px;padding:1px 8px;font-size:14px}
+#menu nav [aria-current]{background:var(--field);font-weight:600}#menu nav [aria-current] i:not(.hot){color:var(--ink2)}
+@media (min-width:1000px){body{padding-left:310px}#fab{left:310px}#menu{width:310px;transform:none;border-radius:0;border-right:1px solid var(--line)}#scrim{display:none}#nav.m{visibility:hidden}}
 </style>
-<nav class="bar"><div>
-<button id="b-home" data-view="home" aria-current="page"><svg viewBox="0 0 24 24"><circle cx="12" cy="14.5" r="6.5"/><path d="M9.2 3.5h5.6L17 6l-5 3-5-3z"/></svg>Главная</button>
-<button id="b-add" class="plus" data-add aria-label="Добавить покупку"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
-<button id="b-list" data-view="list"><svg viewBox="0 0 24 24"><path d="M9.5 6.5H20M9.5 12H20M9.5 17.5H20M4 6.5h1M4 12h1M4 17.5h1"/></svg>Покупки</button>
-</div></nav>
+<button id="fab" data-act="add" aria-label="Добавить покупку" hidden><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>Добавить</span></button><div id="fade" aria-hidden="true"></div>
 <div id="toast" role="status" aria-live="polite" hidden></div>
+<div id="scrim" hidden></div>
+<aside id="menu" aria-label="Меню" inert>
+<header><svg viewBox="0 0 1024 1024" aria-hidden="true"><defs><clipPath id="pg"><path d="M512 128c-190 0-300 128-300 292 0 160 120 252 300 252s300-92 300-252c0-164-110-292-300-292z"/></clipPath></defs><path d="M0 0h1024v1024H0z" fill="#d9c8f1"/><path d="M262 600c-66 44-112 128-104 196 4 30 34 28 56 4 28-30 58-62 86-78zM762 600c66 44 112 128 104 196-4 30-34 28-56 4-28-30-58-62-86-78z" fill="#857899"/><path d="M512 470c-176 0-276 124-276 262 0 124 104 190 276 190s276-66 276-190c0-138-100-262-276-262z" fill="#a89cc0"/><path d="M512 600c-108 0-172 76-172 162 0 82 68 124 172 124s172-42 172-124c0-86-64-162-172-162z" fill="#f3eefa"/><path d="M512 128c-190 0-300 128-300 292 0 160 120 252 300 252s300-92 300-252c0-164-110-292-300-292zM478 134c-10-34-34-52-58-54 6 14 8 24 6 36-18-14-38-16-54-10 26 10 44 24 58 44zM536 132c0-28 14-50 36-60-2 16 0 26 6 34 14-10 30-10 42-6-22 8-36 22-46 42z" fill="#2b1740"/><g clip-path="url(#pg)"><path d="M512 330c-30-66-92-104-158-92-80 14-120 92-108 190 14 118 116 190 266 190s252-72 266-190c12-98-28-176-108-190-66-12-128 26-158 92z" fill="#fff"/></g><g fill="#f7b3cd"><ellipse cx="306" cy="488" rx="44" ry="28"/><ellipse cx="718" cy="488" rx="44" ry="28"/></g><g fill="#2b1740"><circle cx="376" cy="404" r="46"/><circle cx="648" cy="404" r="46"/></g><g fill="#fff"><circle cx="392" cy="386" r="17"/><circle cx="664" cy="386" r="17"/></g><path d="M512 430c36 0 66 14 66 34 0 28-38 58-66 58s-66-30-66-58c0-20 30-34 66-34z" fill="#f6a63c"/><path d="M512 846c-56-38-84-68-84-104 0-28 20-46 44-46 18 0 32 10 40 26 8-16 22-26 40-26 24 0 44 18 44 46 0 36-28 66-84 104z" fill="#c93672"/></svg><div><b>Свадьба</b><small id="mday"></small></div></header>
+<nav id="links"></nav></aside>
 
 <style>
-dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:600px;max-height:92vh;max-height:92dvh;border-radius:26px 26px 0 0;background:var(--bg);color:var(--ink);overflow-y:auto;overscroll-behavior:contain}
-dialog.up{padding-top:env(safe-area-inset-top,0px);margin:0 auto auto;border-radius:0 0 26px 26px}
-dialog::backdrop{background:rgb(30 14 48/.5)}
-dialog[open]{animation:in .2s ease-out}@keyframes in{from{transform:translateY(24px);opacity:.4}}
-.sh{padding:14px 18px calc(16px + env(safe-area-inset-bottom,0px))}
-.sh header{display:flex;align-items:center;gap:8px;margin-bottom:6px}
-.sh header h2{flex:1;font-size:20px;outline:0}
-.f{margin-top:16px}.f>label,.f>.lb{display:block;color:var(--mute);font-size:14px;margin-bottom:6px}
-input,textarea,select{width:100%;min-height:48px;border:1.5px solid var(--line);border-radius:14px;background:var(--bg);padding:10px 14px;font-size:16px;appearance:none;-webkit-appearance:none}
-input[type=date]{text-align:left;display:block}input::-webkit-date-and-time-value{text-align:left}
-textarea{resize:vertical;display:block;line-height:1.45}
+dialog{border:0;padding:0;margin:auto auto var(--kb);width:100%;max-width:560px;max-height:calc(var(--vh) - 18px - var(--st));border-radius:28px 28px 0 0;background:var(--bg);color:var(--ink);overflow:hidden;box-shadow:0 -10px 40px rgb(20 8 34/.25)}
+dialog[open]{display:flex;flex-direction:column;animation:up .36s var(--ease)}dialog.out{transform:translateY(105%);transition:transform .24s ease-in}
+dialog::backdrop{background:rgb(26 12 43/.5);animation:fade .3s}dialog.out::backdrop{opacity:0;transition:opacity .24s}
+@keyframes up{from{transform:translateY(100%)}}@keyframes fade{from{opacity:0}}
+@media (min-width:700px){dialog{margin:auto;border-radius:28px}}
+.sh{flex:none;padding:8px 8px 4px 20px;touch-action:none}
+.sh::before{content:"";display:block;width:38px;height:5px;border-radius:3px;background:var(--mute);opacity:.4;margin:0 auto 4px;transform:translateX(-6px)}
+.sh div{display:flex;align-items:center;gap:8px;min-height:46px}.sh h2{flex:1;font-size:20px;font-weight:600;outline:0;line-height:1.2;overflow-wrap:anywhere}
+.sh .ok{color:var(--me);font-weight:600;min-height:46px;padding:0 12px;font-size:17px}
+.bd{overflow-y:auto;overscroll-behavior:contain;padding:4px 16px 18px;-webkit-overflow-scrolling:touch}
+.ft{flex:none;padding:10px 16px calc(12px + var(--sb));background:var(--bg);display:grid;gap:4px}.kbd .ft{padding-bottom:10px}.kbd .ft .del,.kbd .ft .txt{display:none}
+.f{margin-top:15px}.f>label,.f>.lb{display:block;color:var(--ink2);font-size:15px;margin:0 4px 7px}
+input,textarea,select{width:100%;min-height:50px;border:1.5px solid transparent;border-radius:15px;background:var(--card);padding:10px 14px;font-size:17px;appearance:none;-webkit-appearance:none}
+main .opt input,main .pi input{background:var(--soft)}
+input[type=date]{display:block;text-align:left}input::-webkit-date-and-time-value{text-align:left}
+textarea{resize:none;display:block;line-height:1.45}
 input:focus,textarea:focus,select:focus{outline:0;border-color:var(--me)}
-::placeholder{color:var(--mute);opacity:.75}
-#title{font:500 22px/1.25 Geologica,"Golos Text",-apple-system,sans-serif;border-color:transparent;background:var(--soft)}
-.pr{display:grid;grid-template-columns:minmax(0,1fr) 116px;gap:8px}
-.eq{color:var(--ink2);font-size:15px;margin-top:6px;min-height:21px}
-.seg{--c:var(--ink);display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);background:var(--soft);border-radius:14px;padding:3px;gap:3px}
-.seg button{min-height:42px;border-radius:11px;text-align:center;font-size:15px;color:var(--ink2);padding:0 4px;line-height:1.15}
-.seg [aria-pressed=true]{background:var(--c);color:var(--bg);font-weight:500}
-.pay{border-bottom:1px solid var(--line);margin-left:-8px}
-.pay .ed{padding:2px 0 16px 8px;display:grid;gap:10px}
-.part .ico svg{width:18px;height:18px;color:var(--mute)}.part{display:grid;grid-template-columns:40px minmax(0,1fr) 88px 36px;gap:4px;align-items:start;margin:0 0 8px -8px}
-.part .tick{width:40px;min-height:48px}.part input{padding-inline:12px}
-.part small{display:block;color:var(--mute);text-align:right;padding-right:4px;font-size:13px}
-.part input[data-pt]{border-color:transparent;background:var(--soft)}
-.part.is-done input[data-pt]{color:var(--mute);text-decoration:line-through}
-.lnk{min-height:44px;font-weight:500;color:var(--me);display:inline-flex;align-items:center}
-.del{color:var(--mom)}
-.go{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;margin-top:18px}
-.go button{min-height:52px;border-radius:16px;text-align:center;font-weight:500;background:var(--soft);padding:4px 8px;line-height:1.2}
-.go .no{--c:var(--none)}.go .main{background:var(--c,var(--ink));color:var(--bg)}
-.go button:disabled{opacity:.45}
-.stick{position:sticky;bottom:0;background:var(--bg);padding:10px 0 2px;margin-top:12px}
-details{margin-top:14px;border-top:1px solid var(--line)}summary{min-height:48px;display:flex;align-items:center;font-weight:500;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
-summary::after{content:"";width:9px;height:9px;border:solid var(--mute);border-width:0 2px 2px 0;transform:rotate(45deg);margin:-4px 6px 0 auto}details[open] summary::after{transform:rotate(225deg);margin-top:4px}
-.pv{margin-top:10px;display:grid;gap:8px}.pv li{background:var(--soft);border-radius:14px;padding:10px 14px}.pv b{font-weight:500;display:block}.pv small{color:var(--ink2)}
-.tip{color:var(--mute);font-size:14px;margin-top:8px}
-.link{display:block;color:var(--me);overflow-wrap:anywhere;margin-top:8px;font-size:15px}
-.tot{background:var(--soft);border-radius:14px;padding:11px 14px;font-size:15px;margin-top:12px}
+::placeholder{color:var(--mute);opacity:.8}
+.pr{display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:8px}
+.eq{color:var(--ink2);font-size:15px;margin:7px 4px 0;min-height:21px}
+.seg{--c:var(--btn);display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);background:var(--card);border-radius:15px;padding:3px;gap:2px}
+main .opt .seg{background:var(--soft)}
+.seg button{min-height:44px;border-radius:12px;text-align:center;font-size:16px;color:var(--ink2);padding:0 4px;line-height:1.15;transition:background .2s,color .2s}
+.seg [aria-pressed=true]{background:var(--c);color:var(--onc);font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{min-height:44px;padding:0 16px;border-radius:22px;background:var(--card)}.chips [aria-pressed=true]{background:var(--btn);color:var(--onbtn);font-weight:500}
+.btn{min-height:54px;border-radius:18px;text-align:center;font-weight:600;font-size:17px;background:var(--c,var(--btn));color:var(--onc);width:100%;padding:6px 14px;transition:transform .15s,opacity .2s}
+.btn:active{transform:scale(.98)}.btn:disabled{opacity:.4}
+.btn.alt{background:var(--card);color:var(--ink)}
+.txt{min-height:46px;text-align:center;font-weight:500;color:var(--me);width:100%}.txt.del{color:var(--mom)}
+.gr{background:var(--card);border-radius:18px;margin-top:15px;overflow:hidden}
+.ln{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;min-height:54px;padding:4px 6px 4px 16px}.ln+.ln,.ln+.pay,.pay+.pay,.pay+.add,.ln+.add{border-top:1px solid var(--line)}
+.ln select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a7c9c' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9.5l6 6 6-6'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 10px center!important;background-size:16px!important;padding-right:32px!important}
+.ln select,.ln input[type=date]{width:auto;min-width:150px;min-height:44px;background:var(--soft);text-align:left;padding:6px 12px;font-size:16px;max-width:190px}
+.sw{width:54px;height:32px;border-radius:16px;background:var(--line);position:relative;transition:background .25s;margin-right:10px}.sw::after{content:"";position:absolute;width:26px;height:26px;border-radius:50%;background:#fff;top:3px;left:3px;transition:transform .25s var(--ease);box-shadow:0 1px 4px rgb(0 0 0/.25)}
+[aria-checked=true] .sw{background:var(--me)}[aria-checked=true] .sw::after{transform:translateX(22px)}
+.ln[role=switch]{width:100%}
+.pay .ed{padding:0 14px 14px;display:grid;gap:10px}.pay .ed .seg,.pay .ed input{background:var(--soft)}
+.pays3{display:grid;gap:9px;margin-top:4px}.pays3 button{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:60px;border-radius:18px;background:var(--c);color:var(--onc);padding:8px 18px;font-weight:600;font-size:17px;transition:transform .15s}.pays3 button:active{transform:scale(.98)}.pays3 small{font-weight:400;font-size:14px;opacity:.9;text-align:right}
+.pv{display:grid;gap:8px;margin-top:10px}.pv li{background:var(--card);border-radius:15px;padding:10px 14px}.pv b{font-weight:500;display:block}.pv small{color:var(--mute);font-size:14px}
+.link{display:block;color:var(--me);overflow-wrap:anywhere;margin:8px 4px 0;font-size:15px}
+#title{font:500 21px/1.25 Geologica,"Golos Text",-apple-system,sans-serif}
 </style>
 <dialog id="dlg" aria-labelledby="dh"></dialog>
 
@@ -155,7 +193,7 @@ window.copy={get:()=>JSON.stringify({svadba:1,data:st}),raw:()=>st,back:save,
   put:t=>{let o;try{o=JSON.parse(t)}catch{return 0}/* короткое обновление: купленное и свои цены не трогает */const d=o&&o.svadba&&o.data;const u=o&&o.svadba===2&&o.upd;if(u&&typeof u==='object'){const n={...st};let c=0;for(const k in u){if(!/^(items\/[\w.~-]{1,60}|settings\/main)$/.test(k))continue;const v=u[k],e=n[k];
     if(v===null){if(e&&!e.done&&!(e.pays||[]).some(p=>p.paid)){delete n[k];c++}continue}
     if(typeof v!=='object')continue;if(!e){if(k==='settings/main'||v.title){n[k]=v;c++}continue}
-    const x={...v};if(x.est&&(e.done||e.price!=null&&!e.est)){delete x.price;delete x.est}
+    const x={...v};if(k==='settings/main'&&x.bal){const b={...e.bal};for(const w in x.bal)if((x.bal[w]?.at||0)>(b[w]?.at||0))b[w]=x.bal[w];x.bal=b}if(x.est&&(e.done||e.price!=null&&!e.est)){delete x.price;delete x.est}
     if(Array.isArray(x.parts))x.parts=(e.parts||[]).map(p=>{const q=x.parts.find(q=>q.t===p.t);return q&&!p.done&&(p.est||p.sum==null)?{...p,...q,est:true}:p});
     n[k]={...e,...x};c++}if(c)save(n);return c?-c:0}
     if(!d||typeof d!=='object')return 0;if(o.merge){const n={...st};let c=0;for(const k in d)if((k==='settings/main'||n[k])&&d[k]&&typeof d[k]==='object'){n[k]={...n[k],...d[k]};c++}if(c)save(n);return c?-c:0}const n={};for(const k in d)if(/^(items\/[\w.~-]{1,60}|settings\/main)$/.test(k)&&d[k]&&typeof d[k]==='object')n[k]=d[k];const c=Object.keys(n).filter(k=>k.startsWith('items/')).length;if(c)save(n);return c}};
@@ -167,7 +205,7 @@ if('serviceWorker'in navigator&&location.protocol==='https:'||location.hostname=
 <script>
 /* Расчеты и разбор строк: чистые функции без обращения к странице */
 var S={rate:48.2192,rateDate:'2026-12-29',wedding:'',bal:{}};
-var CATS=[['wed','Свадьба'],['groom','Жениху'],['home','Дом'],['tech','Техника'],['other','Другое']];
+var CATS=[['wed','На свадьбу'],['groom','Жениху'],['home','Дом'],['tech','Техника'],['other','Другое']];
 var MON=['янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'];
 function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function D(s){var a=s.split('-').map(Number);return new Date(a[0],a[1]-1,a[2])}
@@ -187,16 +225,16 @@ function payDate(it,p){if(p.date)return p.date;if(p.before!=null&&it.delivery){v
 /* Сколько потрачено и сколько осталось по одной покупке, отдельно по кошелькам */
 function calc(it){
   var o={spent:{me:zero(),mom:zero(),'':zero()},left:{me:zero(),mom:zero(),'':zero()},due:[],paid:[]},used=0;
-  var pd1=function(v,who,x){o.paid.push({v:v,who:who,at:x.at||0,m:x.m})},own=function(v){return it.cur==='RUB'?v.r:v.a};
-  it.pays.forEach(function(p,i){var v=pair(p.sum||0,p.cur,p.paid?p.rate:0);plus((p.paid?o.spent:o.left)[p.who],v);if(p.paid)pd1(v,p.who,p);used+=own(v);if(!p.paid)o.due.push({i:i,v:v,who:p.who,date:payDate(it,p),before:p.before})});
+  var pd1=function(v,who,x,t){o.paid.push({v:v,who:who,at:x.at||0,m:x.m,t:t,on:x.on||''})},own=function(v){return it.cur==='RUB'?v.r:v.a};
+  it.pays.forEach(function(p,i){var v=pair(p.sum||0,p.cur,p.paid?p.rate:0);plus((p.paid?o.spent:o.left)[p.who],v);if(p.paid)pd1(v,p.who,p,it.title);used+=own(v);if(!p.paid)o.due.push({i:i,v:v,who:p.who,date:payDate(it,p),before:p.before})});
   var byParts=it.price==null&&it.parts.some(function(p){return p.sum!=null}),price=it.price;
   if(byParts){var credit=used,rest=zero();it.parts.forEach(function(p){if(p.sum==null)return;var w=p.w!=null?p.w:it.who,v;
-      if(p.done||it.done){v=pair(p.sum,it.cur,p.done?p.rate:it.rate);plus(o.spent[w],v);pd1(v,w,p.done?p:it);return}
+      if(p.done||it.done){v=pair(p.sum,it.cur,p.done?p.rate:it.rate);plus(o.spent[w],v);pd1(v,w,p.done?p:it,p.t);return}
       var cut=Math.min(credit,p.sum);credit-=cut;v=pair(p.sum-cut,it.cur);plus(o.left[w],v);plus(rest,v)});
     if(rest.a>.03){o.rest=rest;o.due.push({i:-1,v:rest,who:it.who,date:it.due,before:null})}}
-  else{if(price!=null&&!it.done)it.parts.forEach(function(p){if(!p.done||p.inc||p.sum==null)return;var w=p.w!=null?p.w:it.who,v=pair(p.sum,it.cur,p.rate);plus(o.spent[w],v);pd1(v,w,p);used+=p.sum});
+  else{if(price!=null&&!it.done)it.parts.forEach(function(p){if(!p.done||p.inc||p.sum==null)return;var w=p.w!=null?p.w:it.who,v=pair(p.sum,it.cur,p.rate);plus(o.spent[w],v);pd1(v,w,p,p.t);used+=p.sum});
     var left=price==null?0:price-used;o.over=left<-.05?-left:0;
-    if(left>.05){var v=pair(left,it.cur,it.done?it.rate:0);if(it.done){plus(o.spent[it.who],v);pd1(v,it.who,it)}else{plus(o.left[it.who],v);o.rest=v;o.due.push({i:-1,v:v,who:it.who,date:it.due,before:null})}}}
+    if(left>.05){var v=pair(left,it.cur,it.done?it.rate:0);if(it.done){plus(o.spent[it.who],v);pd1(v,it.who,it,it.title)}else{plus(o.left[it.who],v);o.rest=v;o.due.push({i:-1,v:v,who:it.who,date:it.due,before:null})}}}
   o.sp=['me','mom',''].reduce(function(t,k){return plus(t,o.spent[k])},zero());
   o.lf=['me','mom',''].reduce(function(t,k){return plus(t,o.left[k])},zero());
   o.total=plus(plus(zero(),o.sp),o.lf);
@@ -239,22 +277,45 @@ function parseLine(line){
   s=s.replace(/\s+/g,' ').replace(/\s+([,.;)])/g,'$1').replace(/^[\s,.;:=-]+|[\s,;:=-]+$/g,'').replace(/[,;]{2,}/g,',');
   o.title=s?s[0].toUpperCase()+s.slice(1):'Покупка';o.cat=guessCat(s);if(o.done)o.due='';
   return o}
+
 </script>
 <script>
 {
-const $=s=>document.querySelector(s),NB='\u00a0',main=$('#main'),dlg=$('#dlg');
+const $=s=>document.querySelector(s),root=document.documentElement,main=$('#main'),dlg=$('#dlg'),menu=$('#menu'),scrim=$('#scrim'),NB='\u00a0';
+const VER='2026-12-29.3';
+const LOCAL=!!window.copy;                       // отдельная версия: записи лежат на телефоне
+const clone=x=>JSON.parse(JSON.stringify(x)),newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+
+/* Суммы: всегда манаты и рубли вместе */
 const f=(n,d)=>n.toLocaleString('ru-RU',{maximumFractionDigits:d});
 const A=v=>{const x=Math.round(v.a*100)/100;return f(x,Math.abs(x)<1000?2:0)+NB+'₼'},R=v=>f(Math.round(v.r),0)+NB+'₽';
-const two=v=>A(v)+' / '+R(v),nums=(v,e)=>`<span class="num">${e?'~ ':''}${A(v)}</span><span class="num">${R(v)}</span>`;
-const WHO={me:'Я',mom:'Мама','':'Вместе'},cls=w=>w||'no';
-const I={gear:'<svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg>',x:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',go:'<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>'};
-const ring=(fr,done)=>`<svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="11" ${done?'fill="currentColor"':'stroke="var(--line)" stroke-width="2.6"'}/>${done?'<path d="M9 14.4l3.4 3.4L19.2 11" stroke="var(--bg)" stroke-width="2.4"/>':`<circle cx="14" cy="14" r="11" stroke-width="2.6" opacity="${fr?1:.55}" pathLength="100" stroke-dasharray="${fr?Math.max(4,fr*100):100} 100" transform="rotate(-90 14 14)" stroke-linecap="butt"/>`}</svg>`;
-const dm=s=>{const d=D(s);return d.getDate()+' '+MON[d.getMonth()]};
-const when=s=>{const n=days(s);if(n===0)return'сегодня';if(n===1)return'завтра';const d=D(s);return d.getDate()+' '+MON[d.getMonth()]+(n<0?', просрочено':'')};
-const dueText=d=>d.date?when(d.date):d.before!=null?`за ${d.before} ${plural(d.before,'день','дня','дней')} до доставки`:'';
+const two=v=>A(v)+' / '+R(v),nn=(v,e)=>`<span class="n">${e?'~ ':''}${A(v)}</span><span class="n">${R(v)}</span>`;
+const abs=v=>({a:Math.abs(v.a),r:Math.abs(v.r)}),minus=(x,y)=>({a:x.a-y.a,r:x.r-y.r}),sum=l=>l.reduce((t,v)=>plus(t,v),zero());
+const val=n=>n==null?'':esc(String(n).replace('.',','));
 
-let items=new Map(),view='home',filter='all',tab='left',db=null,ready=false,setOk=false,msg='Открываю записи...',sheet=null,back=null;
+/* Словарь */
+const WHO={me:'Я',mom:'Мама','':'Вместе'},cls=w=>w||'no',WALLET={me:'Мои деньги',mom:'Деньги мамы','':'Вместе'};
+const pw=(it,p)=>p.w!=null?p.w:it.who;
+const dm=s=>{const d=D(s);return d.getDate()+' '+MON[d.getMonth()]};
+const when=s=>{const n=days(s);return n===0?'сегодня':n===1?'завтра':n<0?dm(s)+', просрочено':dm(s)};
+const dueText=d=>d.date?when(d.date):d.before!=null?`за ${d.before} ${plural(d.before,'день','дня','дней')} до доставки`:'';
+const G={ // значки
+  menu:'<path d="M4 7h16M4 12h16M4 17h10"/>',back:'<path d="M15 5l-7 7 7 7"/>',go:'<path d="M9 5l7 7-7 7"/>',plus:'<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',find:'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',
+  main:'<rect x="4" y="4" width="7" height="8" rx="2"/><rect x="13" y="4" width="7" height="5" rx="2"/><rect x="13" y="12" width="7" height="8" rx="2"/><rect x="4" y="15" width="7" height="5" rx="2"/>',
+  groom:'<path d="M10 10.5L4 7v10l6-3.5M14 10.5L20 7v10l-6-3.5"/><rect x="10" y="9.5" width="4" height="5" rx="1.2"/>',house:'<path d="M4 11l8-6.5 8 6.5v7.5a1.5 1.5 0 01-1.5 1.5h-13A1.5 1.5 0 014 18.5z"/><path d="M9.5 20v-5.5h5V20"/>',
+  tech:'<path d="M9 3v5M15 3v5M6.5 8h11v3.5a5.5 5.5 0 01-11 0zM12 17v4"/>',wed:'<circle cx="12" cy="15" r="5.7"/><path d="M9.5 3h5l2 2.7-4.5 3.6-4.5-3.6z"/>',other:'<path d="M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8"/>',
+  all:'<path d="M9.5 6.5H20M9.5 12H20M9.5 17.5H20M4.5 6.5h.5M4.5 12h.5M4.5 17.5h.5"/>',bought:'<circle cx="12" cy="12" r="8.5"/><path d="M8.2 12.3l2.7 2.7 5-5.5"/>',pays:'<rect x="4" y="5.5" width="16" height="15" rx="3"/><path d="M4 10.5h16M8.5 3.5v4M15.5 3.5v4"/>',
+  money:'<path d="M17 8V5.5H6.5a2.5 2.5 0 000 5H20V19H6.5A2.5 2.5 0 014 16.5V8"/><path d="M16 14.7h.1"/>',options:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/>'};
+const ic=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${G[k]}</svg>`;
+const ring=(fr,done)=>`<svg viewBox="0 0 28 28" aria-hidden="true">${done?'<circle cx="14" cy="14" r="12" fill="currentColor" stroke="none"/><path d="M9 14.4l3.4 3.4L19.2 11" stroke="var(--card)" stroke-width="2.4"/>':`<circle cx="14" cy="14" r="11" stroke-width="2.2" opacity="${fr?.28:.62}"/>${fr?`<circle cx="14" cy="14" r="11" stroke-width="2.6" pathLength="100" stroke-dasharray="${Math.max(5,fr*100)} 100" transform="rotate(-90 14 14)" stroke-linecap="butt"/>`:''}`}</svg>`;
+
+/* Состояние */
+let items=new Map(),db=null,ready=false,setOk=false,msg='Открываю записи...',page='main',from='main',fold={},find='',sheet=null,addText='',dirty=false;
+const scrolls={};
+const SEC={groom:'groom',house:'home',tech:'tech',wed:'wed',other:'other'},pageOf=c=>Object.keys(SEC).find(k=>SEC[k]===c),catName=c=>CATS.find(x=>x[0]===c)[1];
+const WP={'w-me':'me','w-mom':'mom','w-both':''},TITLE={main:'Свадьба',all:'Все покупки',bought:'Куплено',pays:'Платежи',money:'Баланс',options:'Настройки',prices:'Уточнить цены','w-me':WALLET.me,'w-mom':WALLET.mom,'w-both':WALLET['']};
+const title=p=>TITLE[p]||catName(SEC[p]),known=p=>p in TITLE||p in SEC;
 
 /* Хранение: одна запись за раз на документ, на экране изменения видны сразу */
 const q=new Map(),busy=new Set();let lastI=null;
@@ -263,205 +324,298 @@ const flush=async k=>{if(busy.has(k)||!q.has(k)||!db)return;busy.add(k);const v=
   try{try{await go()}catch(e){if(e?.code!=='unavailable')throw e;await new Promise(r=>setTimeout(r,900+Math.random()*900));await go()}}
   catch(e){bad=true;if(!q.has(k))q.set(k,v);toast('Не сохранилось, проверьте связь','Повторить',()=>[...q.keys()].forEach(flush))}
   busy.delete(k);if(!bad){if(q.has(k))flush(k);else if(k.startsWith('items/'))apply()}};
-const put=(id,it)=>{it?items.set(id,it):items.delete(id);q.set('items/'+id,it?JSON.parse(JSON.stringify(it)):null);flush('items/'+id);render()};
-const putS=()=>{q.set('settings/main',JSON.parse(JSON.stringify(S)));flush('settings/main');render()};
+const put=(id,it)=>{it?items.set(id,it):items.delete(id);q.set('items/'+id,it?clone(it):null);flush('items/'+id);render()};
+const putS=()=>{q.set('settings/main',clone(S));flush('settings/main');render()};
 const apply=()=>{if(!lastI)return;const m=new Map();for(const d of lastI.docs){const k='items/'+d.id;if(q.has(k)||busy.has(k)){if(items.has(d.id))m.set(d.id,items.get(d.id))}else m.set(d.id,norm(d.data()))}
   for(const[id,it]of items)if(!m.has(id)&&(q.has('items/'+id)||busy.has('items/'+id)))m.set(id,it);items=m;render()};
-const clone=x=>JSON.parse(JSON.stringify(x)),newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 
-let tt;const toast=(t,act,fn)=>{const e=$('#toast');e.innerHTML=`<span></span>${act?'<button id="undo"></button>':''}`;e.firstChild.textContent=t;if(act){e.lastChild.textContent=act;e.lastChild.onclick=()=>{e.hidden=true;fn()}}e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,6000)};
-
-/* Экраны */
-const all=()=>[...items].map(([id,it])=>({id,it,c:calc(it)}));
-const head=(extra='')=>{const n=S.wedding?days(S.wedding):null;return`<div class="top"><h1>Свадьба</h1><p>${n==null?'':n>0?`через ${n} ${plural(n,'день','дня','дней')}`:n===0?'сегодня':'поздравляю'}</p><button class="ico" id="b-set" data-settings aria-label="Баланс и курс">${I.gear}</button></div>${extra}`};
-function render(){
-  document.querySelectorAll('.bar [data-view]').forEach(b=>b.dataset.view===view?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
-  if(!ready){main.innerHTML=`<div class="lh"><div class="wrap top"><h1>Свадьба</h1></div></div><p class="note wrap"></p>`;main.querySelector('.note').textContent=msg;return}
-  view==='home'?home():list()}
-function home(){
-  const L=all(),sp={me:zero(),mom:zero(),'':zero()},lf={me:zero(),mom:zero(),'':zero()},nice=zero();let nn=0,no=0,es=0,due=[];
-  for(const x of L){for(const w in sp){plus(sp[w],x.c.spent[w]);if(!x.it.nice)plus(lf[w],x.c.left[w])}
-    if(x.it.nice&&!x.c.done){nn++;plus(nice,x.c.lf)}else if(x.c.noPrice&&!x.c.done)no++;if(x.c.est)es++;
-    for(const d of x.c.due)if(d.date||d.before!=null||d.i>=0)due.push({...d,x})}
-  const T=o=>plus(plus(plus(zero(),o.me),o.mom),o['']),s=T(sp),l=T(lf),t=s.a+l.a,pc=t?Math.round(s.a/t*100):0;
-  due.sort((a,b)=>(a.date||'9')<(b.date||'9')?-1:1);
-  let at=0;const arc=w=>{const n=t?sp[w].a/t*100:0,h=n>0?`<circle cx="66" cy="84" r="50" pathLength="100" stroke="var(--${w||'none'})" stroke-width="15" stroke-dasharray="${Math.max(n,.8)} 100" stroke-dashoffset="${-at}" transform="rotate(-90 66 84)"/>`:'';at+=n;return h};
-  const its=[...items.values()],B={me:balance('me',its),mom:balance('mom',its)},have=B.me||B.mom?plus(plus(zero(),B.me||zero()),B.mom||zero()):null,df=have&&{a:have.a-l.a,r:have.r-l.r},ab=v=>({a:Math.abs(v.a),r:Math.abs(v.r)});
-  const purse=(w,name)=>{
-    return`<button class="purse ${w}" id="p-${w}" data-filter="${w}"><h3>${name}</h3>${B[w]?`<small>Есть сейчас</small>${nums(B[w])}`:''}<small>Потрачено</small>${nums(sp[w])}<small>Еще платить</small>${nums(lf[w])}</button>`};
-  const un=plus(plus(zero(),sp['']),lf['']);
-  main.innerHTML=`<section class="hero"><div class="wrap">${head()}
-  <div class="sum"><svg viewBox="0 0 132 142" role="img" aria-label="Оплачено ${pc}%"><circle cx="66" cy="84" r="50" stroke="var(--track)" stroke-width="15"/>${arc('me')}${arc('mom')}${arc('')}<path d="M52 6h28l10 11-24 21-24-21z" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><path d="M42 17h48M52 6l6 11 8 21 8-21 6-11M58 17l8-11 8 11" stroke="var(--ink)" stroke-width="1.4"/><text x="66" y="88" font-size="25" font-weight="600">${pc}%</text><text x="66" y="104" font-size="12.5">оплачено</text></svg>
-  <div><p>Осталось заплатить</p><div class="num big">${A(l)}</div><div class="num rub">${R(l)}</div><p>Потрачено ${two(s)}</p></div></div>
-  <button class="hint bal" id="h-bal" data-settings>${have?`<span><small>Есть сейчас</small>${nums(have)}</span><span><small>${df.a<-.01?'Не хватает':'Останется'}${es?' примерно':''}</small>${nums(ab(df))}</span>`:`<span>Внести, сколько денег есть сейчас</span>${I.go}`}</button>
-  ${no?`<button class="hint" id="h-no" data-filter="noprice"><span>Не посчитано: ${no} ${plural(no,'покупка','покупки','покупок')} без цены</span>${I.go}</button>`:es?`<button class="hint" id="h-es" data-filter="noprice"><span>Примерные цены: ${es}, уточните</span>${I.go}</button>`:''}</div></section>
-  <div class="wrap"><div class="purses">${purse('me','Мои деньги')}${purse('mom','Деньги мамы')}
-  ${un.a>.01?`<button class="purse no" id="p-no" data-filter="none"><h3>Вместе</h3><div><span><small>Потрачено</small>${nums(sp[''])}</span><span><small>Еще платить</small>${nums(lf[''])}</span></div></button>`:''}</div>
-  ${due.length?`<section class="sec"><h2>Ближайшие платежи</h2><ul>${due.slice(0,6).map(d=>`<li class="it ${cls(d.who)}"><button class="tick" data-paid="${esc(d.x.id)}" data-i="${d.i}" aria-label="Отметить оплату: ${esc(d.x.it.title)}">${ring(0)}</button><button class="row" data-open="${esc(d.x.id)}"><span><b>${esc(d.x.it.title)}</b><small>${d.date&&days(d.date)<=1?`<em>${esc(dueText(d))}</em>`:esc(dueText(d)||'срок не указан')} · <i>${WHO[d.who]}</i></small></span><span class="r">${nums(d.v,d.i<0&&d.x.c.est)}</span></button></li>`).join('')}</ul></section>`:''}
-  ${nn?`<section class="sec"><button class="hint" style="background:var(--soft);margin:0" id="h-nice" data-filter="nice"><span>Если хватит денег: ${nn} ${plural(nn,'покупка','покупки','покупок')}${nice.a>.01?', ~ '+two(nice):''}</span>${I.go}</button></section>`:''}
-  ${L.length?'':'<p class="note">Пока пусто. Нажмите плюс и напишите, например: Ковер 300 ман мама</p><div class="go"><button class="main" id="imp0" data-import>Загрузить мои записи</button></div>'}</div>`}
-const FL=[['all','Все'],['me','Мои деньги'],['mom','Деньги мамы'],['none','Вместе'],['noprice','Уточнить цену'],['nice','Если хватит']];
-const pw=(it,p)=>p.w!=null?p.w:it.who;
-const pass=x=>{const h=w=>x.it.who===w||x.it.pays.some(p=>p.who===w);return filter==='all'||(filter==='noprice'?!x.c.done&&(x.c.noPrice||x.c.est)||x.it.done&&x.c.noPrice:filter==='nice'?x.it.nice:filter==='none'?(x.it.pays.length?x.c.spent[''].a+x.c.left[''].a>.01:!x.it.who):h(filter))};
-/* Какие вещи набора показать на текущей вкладке */
-const partsOf=(x,t,all)=>x.it.parts.map((p,i)=>({p,i})).filter(({p})=>(x.c.done||p.done)===(t==='done')&&(all||filter==='all'||(filter==='nice'?x.it.nice:filter==='noprice'?x.it.price==null&&(p.sum==null||p.est):pw(x.it,p)===(filter==='none'?'':filter))));
-function list(){
-  const dn=tab==='done',X=all(),cnt=t=>X.reduce((n,x)=>n+(x.it.parts.length?partsOf(x,t,1).length:x.c.done===(t==='done')?1:0),0);
-  const L=X.map(x=>({...x,P:x.it.parts.length?partsOf(x,tab):null})).filter(x=>x.P?x.P.length:x.c.done===dn&&pass(x));
-  const sumOf=x=>x.P&&x.c.byParts?x.P.reduce((t,{p})=>plus(t,pair(p.sum||0,x.it.cur,p.done?p.rate:0)),zero()):x.c.done?x.c.sp:x.c.sp.a>0?x.c.lf:x.c.total;
-  const row=x=>{const{it,c,id}=x,sub=[`<i>${WHO[it.who]}</i>`];
-    if(x.P)sub.push(`куплено ${c.pd} из ${it.parts.length}`);
-    if(!dn){const d=c.due.filter(d=>d.date||d.before!=null).sort((a,b)=>(a.date||'9')<(b.date||'9')?-1:1)[0];if(d)sub.push(esc(dueText(d)))}
-    if(it.nice&&!dn)sub.push('если хватит');if(it.note)sub.push(/https:\/\//.test(it.note)?'ссылка':'заметка');
-    if(!x.P&&!c.done&&c.sp.a>0&&c.lf.a>0)sub.push('осталось');
-    const v=sumOf(x),btn=`<button class="row" data-open="${esc(id)}"><span><b>${esc(it.title)}</b><small>${sub.join(' · ')}</small></span><span class="r">${v.a>.004?nums(v,c.est&&!dn):it.price===0?nums(zero()):'<small>цена?</small>'}</span></button>`;
-    if(!x.P)return`<li class="it ${cls(it.who)} ${c.done?'is-done':''}"><button class="tick" data-tick="${esc(id)}" aria-label="${c.done?'Куплено':'Отметить'}: ${esc(it.title)}">${ring(c.frac,c.done)}</button>${btn}</li>`;
-    return`<li class="set">${btn}<ul>${x.P.map(({p,i})=>{const on=c.done||p.done;return`<li class="it ${cls(pw(it,p))} ${on?'is-done':''}"><button class="tick" data-ptick="${esc(id)}" data-i="${i}" aria-label="${on?'Куплено':'Отметить'}: ${esc(p.t)}">${ring(0,on)}</button><button class="row" data-popen="${esc(id)}" data-i="${i}"><span><b>${esc(p.t||'Без названия')}</b>${pw(it,p)!==it.who?`<small><i>${WHO[pw(it,p)]}</i></small>`:''}</span><span class="r">${it.price!=null&&(!p.done||p.inc||c.done)?'':p.sum==null?'<small>цена?</small>':nums(pair(p.sum,it.cur,p.done?p.rate:0),p.est)}</span></button></li>`}).join('')}</ul>${dn?'':`<button class="lnk" data-add="" data-set="${esc(id)}">+ Добавить вещь</button>`}</li>`};
-  main.innerHTML=`<section class="lh"><div class="wrap">${head(`<div class="seg tabs" role="group"><button id="t-left" data-tab="left" aria-pressed="${!dn}">Осталось купить: ${cnt('left')}</button><button id="t-done" data-tab="done" aria-pressed="${dn}">Куплено: ${cnt('done')}</button></div><div class="chips" id="chips">${FL.map(([k,t])=>`<button id="f-${k}" data-filter="${k}" aria-pressed="${filter===k}">${t}</button>`).join('')}</div>`)}</div></section><div class="wrap"><p class="tip" style="margin-top:14px">${dn?'Нажмите на кружок, чтобы снять отметку.':'Нажмите на кружок, когда купили.'} Нажмите на название, чтобы изменить или удалить.</p>${CATS.map(([k,t])=>{const g=L.filter(x=>x.it.cat===k).sort((a,b)=>a.it.nice-b.it.nice||a.it.created-b.it.created);if(!g.length)return'';const s=g.reduce((s,x)=>plus(s,sumOf(x)),zero());
-    return`<section class="sec"><div class="gh"><h2>${t}</h2>${s.a>.01?`<span class="num">${two(s)}</span>`:''}${dn?'':`<button class="ico" data-add="${k}" aria-label="Добавить в ${t}"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg></button>`}</div><ul>${g.map(row).join('')}</ul></section>`}).join('')||`<p class="note">${dn?'Пока ничего не куплено':'Здесь пусто'}</p>`}</div>`;
-  const on=$('#f-'+filter),ch=$('#chips');if(on&&ch)ch.scrollLeft=Math.max(0,on.offsetLeft-ch.offsetLeft-60)}
-
-/* Оплата: если понятно чьи деньги и сколько, отмечаем сразу, иначе один вопрос */
-const stamp=(x,v,w)=>{x.on=today();x.rate=S.rate;x.at=Date.now();x.m=w===''&&v?momShare(v,[...items.values()]):null},wipe=x=>{x.on='';x.rate=null;x.at=0;x.m=null};
+let tt;const toast=(t,act,fn)=>{const e=$('#toast');e.hidden=true;e.innerHTML=`<span></span>${act?'<button id="undo"></button>':''}`;e.firstChild.textContent=t;if(act){e.lastChild.textContent=act;e.lastChild.onclick=()=>{e.hidden=true;fn()}}void e.offsetWidth;e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,6500)};
 const undo=(id,old,t)=>toast(t,'Отменить',()=>put(id,old));
-function doPart(id,i,who,sum,cur){const old=items.get(id),it=clone(old),p=it.parts[i];if(sum!=null)p.sum=cur===it.cur?sum:Math.round((it.cur==='RUB'?pair(sum,cur).r:pair(sum,cur).a)*100)/100;p.est=false;p.done=true;p.inc=it.price!=null;p.w=p.inc?p.w:who;const v=p.sum!=null&&it.price==null?pair(p.sum,it.cur):null;stamp(p,v,who);put(id,it);undo(id,old,v?`${p.t}: ${two(v)}`:`${p.t}: куплено`)}
-function tapPart(id,i){const old=items.get(id);if(!old)return;const p=old.parts[i],w=pw(old,p);
-  if(old.done){openItem(id);return}
-  if(p.done){const it=clone(old);it.parts[i].done=false;it.parts[i].inc=false;wipe(it.parts[i]);put(id,it);undo(id,old,`${p.t}: отметка снята`)}
-  else if(old.price!=null||w&&p.sum!=null&&!p.est)doPart(id,i,w);else openPay(id,-1,i)}
-function doPay(id,i,who,sum,cur){const old=items.get(id);if(!old)return;const it=clone(old);let v;
+
+/* Сводка: считается один раз на отрисовку */
+function model(){
+  const X=[...items].map(([id,it])=>({id,it,c:calc(it)})),L=[...items.values()],sp={me:zero(),mom:zero(),'':zero()},lf={me:zero(),mom:zero(),'':zero()},nice=zero(),cat={};let est=0,left=0,done=0,niceN=0;
+  for(const[c]of CATS)cat[c]={left:0,all:0,must:zero(),nice:zero(),est:false};
+  for(const x of X){const g=cat[x.it.cat],n=x.it.parts.length||1,d=x.it.parts.length?(x.c.done?n:x.c.pd):x.c.done?1:0;
+    g.all+=n;g.left+=n-d;left+=n-d;done+=d;est+=estOf(x).length;if(x.c.est)g.est=true;
+    for(const w in sp){plus(sp[w],x.c.spent[w]);if(!x.it.nice)plus(lf[w],x.c.left[w])}
+    if(x.it.nice&&!x.c.done){plus(nice,x.c.lf);plus(g.nice,x.c.lf);niceN+=n-d}else plus(g.must,x.c.lf)}
+  const B={me:balance('me',L),mom:balance('mom',L)},have=B.me||B.mom?sum([B.me||zero(),B.mom||zero()]):null,spent=sum(Object.values(sp)),need=sum(Object.values(lf));
+  const due=[];for(const x of X)for(const d of x.c.due)if(d.i>=0||d.date)due.push({...d,x});
+  due.sort((a,b)=>(a.date||'9')<(b.date||'9')?-1:(a.date||'9')>(b.date||'9')?1:0);
+  return{X,sp,lf,nice,niceN,cat,est,left,done,B,have,spent,need,diff:have&&minus(have,need),due}}
+/* Что в покупке еще без точной цены */
+const estOf=x=>x.c.done&&x.it.price!=null?[]:x.it.parts.length&&x.it.price==null?x.it.parts.map((p,i)=>({p,i})).filter(({p})=>p.sum==null||p.est&&!p.done).map(({i})=>i):x.it.price==null||x.it.est?[-1]:[];
+
+/* Списки покупок */
+const inWallet=(x,w)=>x.it.pays.length?x.c.spent[w].a+x.c.left[w].a>.01:x.it.who===w;
+function cards(X,done,o={}){
+  let out='',loose='';const flushLoose=()=>{if(loose)out+=`<ul class="card">${loose}</ul>`;loose=''},s=(o.find||'').toLowerCase().replace(/ё/g,'е'),hit=t=>t.toLowerCase().replace(/ё/g,'е').includes(s);
+  for(const x of[...X].sort((a,b)=>a.it.nice-b.it.nice||a.it.created-b.it.created)){const{it,c,id}=x;
+    if(it.parts.length){const own=!s||hit(it.title),P=it.parts.map((p,i)=>({p,i})).filter(({p})=>(c.done||p.done)===done&&(own||hit(p.t))&&(!('w'in o)||pw(it,p)===o.w));if(!P.length)continue;flushLoose();
+      const v=c.byParts?sum(P.map(({p})=>pair(p.sum||0,it.cur,p.done?p.rate:0))):done?c.sp:c.lf;
+      out+=`<section class="card set"><button class="row" data-act="open" data-id="${esc(id)}"><span><b>${esc(it.title)}</b><small>куплено ${c.done?it.parts.length:c.pd} из ${it.parts.length}${it.nice&&!done?' · если хватит':''}</small></span><span class="r">${v.a>.004?nn(v,c.est&&!done):''}</span>${ic('go')}</button><ul>${P.map(({p,i})=>{const on=c.done||p.done,w=pw(it,p);return line({on,w,act:'part',id,i,t:p.t||'Без названия',sub:w!==it.who?`<span class="who">${WHO[w]}</span>`:'',v:it.price!=null&&(!p.done||p.inc||c.done)?null:p.sum==null?undefined:pair(p.sum,it.cur,p.done?p.rate:0),est:p.est})}).join('')}</ul>${done||s?'':`<button class="add" data-act="add" data-set="${esc(id)}">${ic('plus')}Добавить вещь</button>`}</section>`}
+    else{if(c.done!==done||s&&!hit(it.title)||'w'in o&&!inWallet(x,o.w))continue;
+      const sub=[`<span class="who">${WHO[it.who]}</span>`],d=done?null:c.due.filter(d=>d.date||d.before!=null).sort((a,b)=>(a.date||'9')<(b.date||'9')?-1:1)[0];
+      if(d)sub.push(d.date&&days(d.date)<=1?`<em>${dueText(d)}</em>`:esc(dueText(d)));if(it.nice&&!done)sub.push('если хватит');if(!done&&c.sp.a>.01)sub.push('оплачено '+two(c.sp));if(it.note)sub.push(/https:\/\//.test(it.note)?'ссылка':'заметка');
+      const v=done?c.sp:c.lf;loose+=line({on:done,w:it.who,act:'item',id,i:-1,t:it.title,sub:sub.join(' · '),v:v.a>.004||it.price===0?v:undefined,est:c.est,fr:c.frac})}}
+  flushLoose();return out}
+const line=({on,w,act,id,i,t,sub,v,est,fr})=>`<li class="it ${cls(w)} ${on?'done':''}"><button class="tick" data-act="${act}Tick" data-id="${esc(id)}" data-i="${i}" aria-label="${on?'Куплено, снять отметку':'Отметить, что куплено'}: ${esc(t)}">${ring(on?1:fr||0,on)}</button><button class="row" data-act="${act==='part'?'openPart':'open'}" data-id="${esc(id)}" data-i="${i}"><span><b>${esc(t)}</b>${sub?`<small>${sub}</small>`:''}</span><span class="r">${v===null?'':v===undefined?'<small>цена?</small>':nn(v,est&&!on)}</span>${ic('go')}</button></li>`;
+const doneFold=(X,o)=>{const h=cards(X,true,o);if(!h)return'';const k=page,open=fold[k]!==false,n=X.reduce((n,x)=>n+(x.it.parts.length?x.it.parts.filter(p=>(x.c.done||p.done)&&(!('w'in(o||{}))||pw(x.it,p)===o.w)).length:x.c.done&&(!('w'in(o||{}))||inWallet(x,o.w))?1:0),0);
+  return`<button class="fold" data-act="fold" aria-expanded="${open}"><span>Куплено: ${n}</span>${ic('go')}</button><div ${open?'':'hidden'}>${h}</div>`};
+const bar=(n,all)=>`<div class="pb"><i style="width:${all?n/all*100:0}%"></i></div>`;
+const head=(t,sub)=>`<div class="h"><h1>${esc(t)}</h1>${sub?`<p>${sub}</p>`:''}</div>`;
+const sec=(t,right='')=>`<div class="sec"><h2>${esc(t)}</h2>${right}</div>`;
+
+/* Страницы */
+const V={
+  main(M){
+    const n=S.wedding?days(S.wedding):null,t=M.spent.a+M.need.a,pc=t?Math.round(M.spent.a/t*100):0,bad=M.diff&&M.diff.a<-.01;
+    const tiles=Object.keys(SEC).filter(p=>M.cat[SEC[p]].all);
+    return head('Свадьба',S.wedding?`${dm(S.wedding)}${n>0?`, через ${n} ${plural(n,'день','дня','дней')}`:n===0?', сегодня':''}`:'')+
+    `<button class="hero" data-act="go" data-p="money"><span class="top"><span><small>Осталось заплатить</small><span class="n big" style="display:block">${M.est?'~ ':''}${A(M.need)}</span><span class="n rub" style="display:block">${R(M.need)}</span></span><svg viewBox="0 0 100 100" role="img" aria-label="Оплачено ${pc}%"><circle cx="50" cy="50" r="42" stroke="#fff" stroke-opacity=".16" stroke-width="10"/>${pc?`<circle cx="50" cy="50" r="42" stroke="#c9a6ff" stroke-width="10" pathLength="100" stroke-dasharray="${pc} 100" transform="rotate(-90 50 50)"/>`:''}<text x="50" y="60">${pc}%</text></svg></span>
+    ${M.have?`<span class="two"><span><small>Есть сейчас</small>${nn(M.have)}</span><span class="${bad?'bad':''}"><small>${bad?'Не хватает':'Останется'}</small>${nn(abs(M.diff),M.est)}</span></span>`:'<span class="two" style="grid-template-columns:1fr"><span>Внести, сколько денег есть сейчас</span></span>'}</button>
+    ${M.est?`<button class="strip" data-act="go" data-p="prices"><span>Примерные цены (~): ${M.est}. Уточнить</span>${ic('go')}</button>`:''}`+
+    (M.due.length?sec('Ближайшие платежи',M.due.length>2?`<button data-act="go" data-p="pays">Все: ${M.due.length}</button>`:'')+`<ul class="card">${M.due.slice(0,2).map(dueLine).join('')}</ul>`:'')+
+    (tiles.length?sec('Покупки','<button data-act="go" data-p="all">Показать все</button>')+`<div class="tiles">${tiles.map(p=>{const g=M.cat[SEC[p]],v=g.must.a>.01?g.must:g.nice;return`<button class="tile" data-act="go" data-p="${p}">${ic(p)}<b>${title(p)}</b><small>${g.left?`осталось ${g.left} из ${g.all}`:'все куплено'}</small>${bar(g.all-g.left,g.all)}${v.a>.01?nn(v,g.est):''}</button>`}).join('')}</div>${M.nice.a>.01?`<p class="tip" style="margin:14px 4px">В сумму не входит то, что купите, если хватит денег: ${M.niceN} ${plural(M.niceN,'вещь','вещи','вещей')}, ~ ${two(M.nice)}.</p>`:''}`:
+    `<p class="note">Пока пусто. Нажмите плюс, чтобы добавить первую покупку.</p>${LOCAL?'<button class="btn" id="imp0" data-act="import">Загрузить мои записи</button>':''}`)},
+  sect(M,p){const c=SEC[p],g=M.cat[c],X=M.X.filter(x=>x.it.cat===c),h=cards(X,false);
+    return head(title(p),g.all?`${g.left?`Осталось ${g.left} из ${g.all}`:'Все куплено'}${g.must.a>.01?`<br>Нужно: ${g.est?'~ ':''}${two(g.must)}`:''}${g.nice.a>.01?`<br>Если хватит денег: ~ ${two(g.nice)}`:''}`:'')+(h||`<p class="note">${g.all?'Здесь все куплено':'Здесь пока пусто'}</p>`)+`<button class="card add" style="border:0" data-act="add" data-cat="${c}">${ic('plus')}Добавить в "${title(p)}"</button>`+doneFold(X)},
+  all(M){return head('Все покупки',`Осталось ${M.left}, куплено ${M.done}`)+`<div class="find">${ic('find')}<input id="find" type="search" placeholder="Найти" autocomplete="off" aria-label="Найти покупку" value="${esc(find)}"></div><div id="found">${V.found(M)}</div>`},
+  found(M){const h=Object.keys(SEC).map(p=>{const c=cards(M.X.filter(x=>x.it.cat===SEC[p]),false,{find});return c?sec(title(p),`<button data-act="go" data-p="${p}">Открыть</button>`)+c:''}).join(''),d=find?cards(M.X,true,{find}):'';
+    return h+(d?sec('Уже куплено')+d:'')||`<p class="note">${find?'Ничего не нашлось':'Здесь пока пусто'}</p>`},
+  bought(M){const h=Object.keys(SEC).map(p=>{const X=M.X.filter(x=>x.it.cat===SEC[p]),c=cards(X,true);return c?sec(title(p))+c:''}).join('');
+    return head('Куплено',`${M.done} ${plural(M.done,'вещь','вещи','вещей')}. Всего оплачено, вместе с задатками:<br>${two(M.spent)}`)+(h||'<p class="note">Пока ничего не куплено</p>')},
+  pays(M){const t=sum(M.due.map(d=>d.v)),grp=[['Просрочено',d=>d.date&&days(d.date)<0],['Сегодня',d=>d.date&&days(d.date)===0],['Впереди',d=>d.date&&days(d.date)>0],['Срок пока не известен',d=>!d.date]];
+    const H=M.X.flatMap(x=>x.c.paid.map(p=>({...p,id:x.id}))).sort((a,b)=>b.at-a.at||(b.on>a.on?1:-1));
+    return head('Платежи',M.due.length?`Впереди: ${two(t)}`:'')+(M.due.length?grp.map(([t,fn])=>{const l=M.due.filter(fn);return l.length?sec(t)+`<ul class="card">${l.map(dueLine).join('')}</ul>`:''}).join(''):'<p class="note">Здесь будут покупки, у которых есть срок оплаты или платежи частями</p>')+
+    (H.length?sec('Уже оплачено')+`<ul class="card">${H.map(h=>`<li class="it done ${cls(h.who)}"><span class="tick" style="min-height:60px">${ring(1,1)}</span><button class="row" data-act="open" data-id="${esc(h.id)}"><span><b>${esc(h.t)}</b><small><span class="who">${WHO[h.who]}</span>${h.on?' · '+dm(h.on):''}</small></span><span class="r">${nn(h.v)}</span>${ic('go')}</button></li>`).join('')}</ul>`:'')},
+  money(M){const bad=M.diff&&M.diff.a<-.01,wal=(w,p)=>`<section class="card wal ${cls(w)}"><h3>${WALLET[w]}${w?`<button data-act="bal" data-w="${w}">${M.B[w]?'Изменить':'Внести'}</button>`:''}</h3>${w?M.B[w]?`<div class="n big">${A(M.B[w])}</div><div class="n">${R(M.B[w])}</div>${M.B[w].a<-.01?'<p class="tip" style="margin:6px 0 0">Потрачено больше, чем было указано. Нажмите "Изменить" и впишите, сколько есть сейчас.</p>':''}`:'<p class="tip" style="margin:0">Сколько есть сейчас, не указано</p>':'<p class="tip" style="margin:0">Списывается пополам с обоих балансов</p>'}<div class="kv"><span><small>Потрачено</small>${nn(M.sp[w])}</span><span><small>Еще платить</small>${nn(M.lf[w])}</span></div><button class="lnk" data-act="go" data-p="${p}">Показать покупки ${ic('go').replace('<svg','<svg width="16" height="16"')}</button></section>`;
+    return head('Баланс')+`<div class="hero"><small>Есть сейчас</small><div class="n big">${M.have?A(M.have):'не указано'}</div>${M.have?`<div class="n rub">${R(M.have)}</div>`:''}<div class="two"><span><small>Нужно заплатить</small>${nn(M.need,M.est)}</span>${M.have?`<span class="${bad?'bad':''}"><small>${bad?'Не хватает':'Останется'}</small>${nn(abs(M.diff),M.est)}</span>`:''}</div></div>`+wal('me','w-me')+wal('mom','w-mom')+wal('','w-both')+
+    `<button class="strip" data-act="go" data-p="options"><span>1${NB}₼ = ${f(S.rate,4)}${NB}₽, курс от ${dm(S.rateDate)}</span>${ic('go')}</button>`},
+  wallet(M,p){const w=WP[p];return head(WALLET[w],`Потрачено: ${two(M.sp[w])}<br>Еще платить: ${two(M.lf[w])}`)+(cards(M.X,false,{w})||'<p class="note">Здесь нет покупок впереди</p>')+doneFold(M.X,{w})},
+  prices(M){const L=M.X.flatMap(x=>estOf(x).map(i=>({x,i})));
+    return head('Уточнить цены',L.length?'Сейчас здесь средние цены, они отмечены знаком ~. Впишите настоящую, и она сразу учтется в сумме.':'')+(L.length?Object.keys(SEC).map(p=>{const l=L.filter(({x})=>x.it.cat===SEC[p]);return l.length?sec(title(p))+`<div class="card">${l.map(({x,i})=>{const o=i<0?x.it:x.it.parts[i],v=i<0?o.price:o.sum;return`<div class="pi"><label for="pi-${esc(x.id)}-${i}"><b>${esc(i<0?o.title:o.t)}</b><small>${i<0?'':esc(x.it.title)+'<br>'}<span id="pe-${esc(x.id)}-${i}">${v==null?'нет цены':'~ '+two(pair(v,x.it.cur))}</span></small></label><input id="pi-${esc(x.id)}-${i}" data-price="${esc(x.id)}" data-i="${i}" inputmode="decimal" autocomplete="off" enterkeyhint="done" placeholder="${v==null?'':'~ '+val(v)+' '}${x.it.cur==='RUB'?'₽':'₼'}"></div>`}).join('')}</div>`:''}).join(''):'<p class="note">Все цены точные</p>')},
+  options(){return head('Настройки')+`<div class="card"><div class="opt"><label for="rate">Сколько рублей в 1 манате</label><input id="rate" data-set="rate" inputmode="decimal" autocomplete="off" enterkeyhint="done" value="${val(S.rate)}"><p class="tip">Курс от ${dm(S.rateDate)}. Сам не меняется. Оплаченное остается по курсу дня оплаты, пересчитывается только то, что впереди.</p></div><div class="opt"><label for="wedding">День свадьбы</label><input type="date" id="wedding" data-set="wedding" value="${esc(S.wedding)}"></div></div>
+    ${LOCAL?`<div class="card"><div class="opt"><span class="lb">Копия записей</span><button class="btn" id="exp" data-act="export">Сохранить копию</button><button class="txt" id="imp" data-act="import">Загрузить копию или обновление</button><p class="tip">Записи хранятся только на этом телефоне. Сохраняйте копию в Файлы хотя бы раз в неделю.</p></div></div><p class="note" style="padding:8px">Версия ${VER}</p>`:'<claude-share></claude-share>'}`}};
+const dueLine=d=>{const{x}=d,soon=d.date&&days(d.date)<=1,t=dueText(d)||'срок не указан';return`<li class="it ${cls(d.who)}"><button class="tick" data-act="pay" data-id="${esc(x.id)}" data-i="${d.i}" aria-label="Отметить оплату: ${esc(x.it.title)}, ${esc(t)}">${ring(0)}</button><button class="row" data-act="open" data-id="${esc(x.id)}"><span><b>${esc(x.it.title)}</b><small>${soon?`<em>${esc(t)}</em>`:esc(t)} · <span class="who">${WHO[d.who]}</span></small></span><span class="r">${nn(d.v,d.i<0&&x.c.est)}</span>${ic('go')}</button></li>`};
+
+function render(enter){
+  // пока человек печатает прямо на странице, поля не перерисовываем
+  const a=document.activeElement;if(!enter&&a&&main.contains(a)&&a.matches('input')){dirty=true;return}
+  dirty=false;const sub=page==='prices'||page in WP,nav=$('#nav');
+  nav.innerHTML=ic(sub?'back':'menu');nav.className='ico '+(sub?'':'m');nav.setAttribute('aria-label',sub?'Назад':'Меню');$('#bt').textContent=title(page);
+  if(!ready){main.innerHTML=head('Свадьба')+'<p class="note"></p>';main.querySelector('.note').textContent=msg;$('#fab').hidden=true;return}
+  const M=model();main.innerHTML=page in SEC?V.sect(M,page):page in WP?V.wallet(M,page):V[page](M);
+  if(enter){main.classList.remove('enter');void main.offsetWidth;main.classList.add('enter')}else main.classList.remove('enter');
+  $('#fab').hidden=['money','options','prices','bought','pays'].includes(page);$('#srch').style.visibility=page==='all'||page==='options'?'hidden':'';
+  links(M);onScroll()}
+function links(M){
+  const n=S.wedding?days(S.wedding):null,late=M.due.filter(d=>d.date&&days(d.date)<=0).length;$('#mday').textContent=n==null?'':n>0?`через ${n} ${plural(n,'день','дня','дней')}`:n===0?'сегодня':'';
+  const b=(p,c,hot)=>`<button data-act="go" data-p="${p}" ${page===p||page==='prices'&&p==='main'||page in WP&&p==='money'?'aria-current="page"':''}>${ic(p)}<span>${p==='main'?'Обзор':title(p)}</span>${c===undefined?'':`<i ${hot?'class="hot"':''}>${c}</i>`}</button>`;
+  $('#links').innerHTML=b('main')+'<h2>Покупки</h2>'+Object.keys(SEC).filter(p=>M.cat[SEC[p]].all||['groom','house','tech'].includes(p)).map(p=>b(p,M.cat[SEC[p]].left)).join('')+b('all',M.left)+b('bought',M.done)+'<h2>Деньги</h2>'+b('pays',late||M.due.length||undefined,late)+b('money')+'<h2>Прочее</h2>'+b('options')}
+function go(p,back){if(!known(p))p='main';scrolls[page]=scrollY;if(page!=='prices'&&!(page in WP))from=page;page=p;if(p!=='all')find='';if(document.activeElement&&main.contains(document.activeElement))document.activeElement.blur();
+  try{history.replaceState(null,'',p==='main'?location.pathname+location.search:'#'+p)}catch{}
+  drawer(false);render(true);scrollTo(0,back?scrolls[p]||0:0);onScroll()}
+let lastY=0;const onScroll=()=>{const y=Math.max(0,scrollY),end=y+innerHeight>document.documentElement.scrollHeight-24;$('#bar').classList.toggle('on',y>44);if(Math.abs(y-lastY)>6||y<10||end){$('#fab').classList.toggle('off',y>lastY&&y>60&&!end);lastY=y}};addEventListener('scroll',onScroll,{passive:true});
+
+/* Боковое меню: плавно выезжает, тянется за пальцем */
+const wide=matchMedia('(min-width:1000px)');let opened=false,hideT,g=null;
+const setP=p=>root.style.setProperty('--p',p);
+function drawer(on){if(wide.matches){menu.inert=false;return}clearTimeout(hideT);if(on)scrim.hidden=false;void menu.offsetWidth;opened=on;root.classList.remove('drag');setP(on?1:0);menu.inert=!on;main.inert=$('#bar').inert=on;$('#fab').inert=on;root.classList.toggle('lock',on||dlg.open);
+  $('#nav').setAttribute('aria-expanded',on);if(!on)hideT=setTimeout(()=>scrim.hidden=true,380)}
+scrim.addEventListener('click',()=>drawer(false));for(const x of[scrim,dlg])x.addEventListener('touchmove',e=>{if(e.target===x&&e.cancelable&&!g)e.preventDefault()},{passive:false});
+wide.addEventListener('change',()=>{opened=false;setP(0);scrim.hidden=true;main.inert=$('#bar').inert=$('#fab').inert=false;root.classList.toggle('lock',dlg.open);menu.inert=!wide.matches});menu.inert=!wide.matches;
+addEventListener('touchstart',e=>{g=null;if(wide.matches||dlg.open||e.touches.length>1||!opened&&e.target.closest('input,textarea,select'))return;const t=e.touches[0];g={x:t.clientX,y:t.clientY,t:e.timeStamp,w:menu.offsetWidth,o:opened,l:0}},{passive:true});
+addEventListener('touchmove',e=>{if(!g)return;const t=e.touches[0],dx=t.clientX-g.x,dy=t.clientY-g.y;
+  if(!g.l){if(Math.hypot(dx,dy)<9)return;if(Math.abs(dx)<Math.abs(dy)*1.5||(g.o?dx>0:dx<0)){g=null;return}g.l=1;g.x=t.clientX;if(e.cancelable)e.preventDefault();clearTimeout(hideT);scrim.hidden=false;root.classList.add('drag');return}
+  if(e.cancelable)e.preventDefault();g.p=Math.min(1,Math.max(0,(g.o?1:0)+(t.clientX-g.x)/g.w));setP(g.p);g.v=(t.clientX-(g.lx??t.clientX))/Math.max(1,e.timeStamp-(g.lt??e.timeStamp-16));g.lx=t.clientX;g.lt=e.timeStamp},{passive:false});
+const endG=()=>{if(g&&g.l){const v=g.v||0,p=g.p??(g.o?1:0);drawer(v>.35?true:v<-.35?false:p>.5)}g=null};addEventListener('touchend',endG);addEventListener('touchcancel',endG);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&opened)drawer(false)});
+
+/* Оплата */
+const stamp=(x,v,w)=>{x.on=today();x.rate=S.rate;x.at=Date.now();x.m=w===''&&v?momShare(v,[...items.values()]):null},wipe=x=>{x.on='';x.rate=null;x.at=0;x.m=null};
+function payPart(id,i,who,n,cur){const old=items.get(id),it=clone(old),p=it.parts[i];if(n!=null)p.sum=cur===it.cur?n:Math.round((it.cur==='RUB'?pair(n,cur).r:pair(n,cur).a)*100)/100;
+  p.est=false;p.done=true;p.inc=it.price!=null;p.w=p.inc?p.w:who;const v=p.sum!=null&&!p.inc?pair(p.sum,it.cur):null;stamp(p,v,who);put(id,it);undo(id,old,v?`${p.t}: ${two(v)}`:`${p.t}: куплено`)}
+function payItem(id,i,who,n,cur){const old=items.get(id);if(!old)return;const it=clone(old);
   if(i>=0){const p=it.pays[i];p.paid=true;p.who=who;stamp(p,pair(p.sum||0,p.cur),who)}
-  else{if(sum!=null){it.price=sum;it.cur=cur;it.est=false}it.done=true;it.who=who;it.rate=S.rate;const z=calc(it),y=calc(old);stamp(it,{a:z.sp.a-y.sp.a},who)}const n=calc(it).sp,o=calc(old).sp;v=n.a-o.a>.01?{a:n.a-o.a,r:n.r-o.r}:null;
-  put(id,it);undo(id,old,v?`Оплачено ${two(v)}`:'Отмечено')}
-function tapPay(id,i){const it=items.get(id);if(!it)return;const w=i>=0?it.pays[i].who:it.who;if(w&&(i>=0||it.price!=null&&!it.est||calc(it).byParts))doPay(id,i,w);else openPay(id,i)}
-function tapTick(id){const old=items.get(id);if(!old)return;const c=calc(old);
-  if(old.done){const it=clone(old);it.done=false;wipe(it);put(id,it);undo(id,old,'Отметка снята')}
-  else if(c.done||old.pays.some(p=>!p.paid)||(old.parts.length&&old.price==null))openItem(id);
-  else tapPay(id,-1)}
+  else{if(n!=null){it.price=n;it.cur=cur;it.est=false}it.done=true;it.who=who;it.rate=S.rate;const z=calc(it),y=calc(old);stamp(it,{a:z.sp.a-y.sp.a},who)}
+  const v=minus(calc(it).sp,calc(old).sp);put(id,it);undo(id,old,v.a>.01?`Оплачено ${two(v)}`:`${it.title}: куплено`)}
+function unItem(id){const old=items.get(id),it=clone(old);it.done=false;wipe(it);put(id,it);undo(id,old,`${it.title}: снова в списке покупок`)}
+const act={
+  go:(d)=>go(d.p),
+  search:()=>{go('all');$('#find').focus()},
+  fold:(d,b)=>{const o=b.getAttribute('aria-expanded')!=='true';fold[page]=o;if(!b.isConnected){render();return}b.setAttribute('aria-expanded',o);b.nextElementSibling.hidden=!o},
+  pay:(d)=>{const it=items.get(d.id),i=+d.i;if(!it)return;const w=i>=0?it.pays[i].who:it.who;if(w&&(i>=0||it.price!=null&&!it.est||calc(it).byParts))payItem(d.id,i,w);else openPay(d.id,i)},
+  itemTick:(d)=>{const it=items.get(d.id);if(!it)return;if(it.done)unItem(d.id);else if(calc(it).done||it.pays.some(p=>!p.paid))openItem(d.id);else act.pay({id:d.id,i:-1})},
+  partTick:(d)=>{const old=items.get(d.id),i=+d.i;if(!old)return;const p=old.parts[i],w=pw(old,p);
+    if(old.done){unItem(d.id);return}
+    if(p.done){const it=clone(old),x=it.parts[i];x.done=x.inc=false;wipe(x);put(d.id,it);undo(d.id,old,`${p.t}: снова в списке покупок`)}
+    else if(old.price!=null||w&&p.sum!=null&&!p.est)payPart(d.id,i,w);else openPay(d.id,-1,i)},
+  open:(d)=>openItem(d.id),openPart:(d)=>openPart(d.id,+d.i),
+  add:(d)=>openAdd(d.cat||SEC[page]||'',d.set),bal:(d)=>openBal(d.w),import:()=>openImp(),export:()=>doExp(),
+  close:()=>shut()};
 
 /* Нижние окна */
-const seg=(name,opts,val)=>`<div class="seg" role="group">${opts.map(([k,t,c])=>`<button type="button" class="${c||''}" data-seg="${name}" data-v="${k}" aria-pressed="${String(val)===String(k)}">${t}</button>`).join('')}</div>`;
 const CUR=[['AZN','₼'],['RUB','₽']],WH=[['me','Я','me'],['mom','Мама','mom'],['','Вместе','no']];
-const show=(html,up)=>{dlg.className=up?'up':'';dlg.innerHTML=`<div class="sh">${html}</div>`;if(!dlg.open){dlg.showModal();document.documentElement.style.overflow='hidden'}};
-const hd=t=>`<header><h2 id="dh" tabindex="-1" autofocus>${t}</h2><button class="ico" id="d-x" data-close aria-label="Закрыть">${I.x}</button></header>`;
-function openPay(id,i,part){const it=items.get(id),pt=part!=null?it.parts[part]:null,need=pt?true:i<0&&(it.est||it.price==null)&&!calc(it).byParts,known=pt?pt.sum:it.price;sheet={k:'pay',id,i,part,need,cur:it.cur};
-  const v=i>=0?pair(it.pays[i].sum||0,it.pays[i].cur):calc(it).rest;
-  show(`${hd(esc(pt?pt.t:it.title))}${need?`<div class="f"><label for="paysum">За сколько купили</label><div class="pr"><input id="paysum" inputmode="decimal" autocomplete="off" placeholder="0" value="${known==null?'':esc(String(known).replace('.',','))}">${seg('paycur',CUR,sheet.cur)}</div><p class="eq" id="payeq"></p></div>`:v?`<p class="num" style="font-size:22px">${two(v)}</p>`:''}<div class="f"><span class="lb">Чьи это деньги</span><div class="go" style="margin:0"><button class="main me" id="pay-me" data-who="me">Мои деньги</button><button class="main mom" id="pay-mom" data-who="mom">Деньги мамы</button><button class="main no" id="pay-all" data-who="">Вместе</button></div><p class="tip">"Вместе" спишется пополам. Если на одном балансе не хватит, остальное уйдет с другого.</p></div>`);if(need)payeq()}
-function openPart(id,i){const it=items.get(id);sheet={k:'part',id,i,d:clone(it.parts[i])};drawPart()}
-function drawPart(){const s=sheet,it=items.get(s.id),d=s.d;show(`${hd('Изменить вещь')}<input id="title" data-pp="t" value="${esc(d.t)}" aria-label="Название" autocomplete="off">${it.price==null?`<div class="f"><label for="ppsum">Цена, ${it.cur==='RUB'?'₽':'₼'}</label><input id="ppsum" data-pp="sum" inputmode="decimal" autocomplete="off" placeholder="Пока не знаю" value="${d.sum==null?'':esc(String(d.sum).replace('.',','))}"><p class="eq" id="ppeq"></p></div><div class="f"><span class="lb">Кто платит</span>${seg('ptw',WH,pw(it,d))}</div>`:`<p class="tip">Цена указана за весь набор "${esc(it.title)}".</p>`}<div class="go"><button id="pdelone" class="del" data-pdelone>Удалить</button><button id="pbuy" data-pbuy>${d.done?'Снять отметку':'Куплено'}</button><button class="main" id="ok" data-close>Готово</button></div>`);ppeq()}
-const ppeq=()=>{const e=$('#ppeq'),s=sheet;if(e)e.textContent=s.d.sum==null?'':(s.d.est?'Примерно ':'')+two(pair(s.d.sum,items.get(s.id).cur,s.d.done?s.d.rate:0))};
-function openItem(id,draft){const it=draft||items.get(id);if(!it)return;sheet={k:'item',id,d:clone(it),was:JSON.stringify(items.get(id)),p:-1,more:!!(it.note||it.delivery||it.pays.some(p=>p.before!=null&&!p.paid))};drawItem()}
-function drawItem(){const{d}=sheet,c=calc(d),y=dlg.scrollTop,sg=d.cur==='RUB'?'₽':'₼',P=d.price!=null||d.pays.length||!d.parts.length;
-  show(`${hd('Покупка')}<input id="title" data-f="title" value="${esc(d.title)}" aria-label="Название" autocomplete="off">
-  <div class="f"><label for="price">${d.parts.length?'Цена за все вместе (или цены по вещам ниже)':'Полная цена'}</label><div class="pr"><input id="price" data-f="price" inputmode="decimal" autocomplete="off" placeholder="Пока не знаю" value="${d.price==null?'':esc(String(d.price).replace('.',','))}">${seg('cur',CUR,d.cur)}</div><p class="eq" id="eq"></p></div>
+const seg=(name,opts,v)=>`<div class="seg" role="group">${opts.map(([k,t,c])=>`<button type="button" class="${c||''}" data-seg="${name}" data-v="${k}" aria-pressed="${String(v)===String(k)}">${t}</button>`).join('')}</div>`;
+let outT;
+function show(t,body,foot,ok='Готово'){clearTimeout(outT);const fresh=!dlg.open||dlg.classList.contains('out');dlg.classList.remove('out');
+  dlg.innerHTML=`<div class="sh"><div><h2 id="dh" tabindex="-1" autofocus>${t}</h2><button class="ok" id="d-ok" data-act="close">${ok}</button></div></div><div class="bd">${body}</div>${foot?`<div class="ft">${foot}</div>`:''}`;
+  if(!dlg.open)dlg.showModal();else if(fresh){dlg.style.animation='none';void dlg.offsetWidth;dlg.style.animation=''}root.classList.add('lock')}
+function shut(){commit();if(!dlg.open)return;dlg.classList.add('out');dlg.style.transform='';clearTimeout(outT);outT=setTimeout(()=>{dlg.close();dlg.classList.remove('out')},matchMedia('(prefers-reduced-motion:reduce)').matches?0:230);root.classList.toggle('lock',opened)}
+dlg.addEventListener('cancel',e=>{e.preventDefault();shut()});
+dlg.addEventListener('close',()=>{if(sheet&&!dlg.open)commit();root.classList.toggle('lock',opened)});
+dlg.addEventListener('click',e=>{if(e.target===dlg){const b=dlg.getBoundingClientRect();if(e.clientY<b.top||e.clientY>b.bottom||e.clientX<b.left||e.clientX>b.right)shut()}});
+let sg=null; // потянуть окно вниз, чтобы закрыть
+dlg.addEventListener('touchstart',e=>{sg=e.target.closest('.sh')&&!e.target.closest('button')?{y:e.touches[0].clientY,t:e.timeStamp,d:0}:null},{passive:true});
+dlg.addEventListener('touchmove',e=>{if(!sg)return;sg.d=Math.max(0,e.touches[0].clientY-sg.y);dlg.style.transition='none';dlg.style.transform=`translateY(${sg.d}px)`;if(e.cancelable)e.preventDefault()},{passive:false});
+const endS=e=>{if(!sg)return;const v=sg.d/Math.max(1,e.timeStamp-sg.t);dlg.style.transition='';if(sg.d>110||v>.6&&sg.d>30)shut();else{dlg.style.transition='transform .25s var(--ease)';dlg.style.transform=''}sg=null};dlg.addEventListener('touchend',endS);dlg.addEventListener('touchcancel',endS);
+const vv=window.visualViewport;if(vv){const k=()=>{const h=Math.max(0,innerHeight-vv.height-vv.offsetTop),on=h>90;root.style.setProperty('--kb',(on?h:0)+'px');root.style.setProperty('--vh',on?vv.height+'px':'100dvh');root.classList.toggle('kbd',on)};vv.addEventListener('resize',k);vv.addEventListener('scroll',k)}
+
+const priceRow=(id,n,cur,s,ph='0')=>`<div class="pr"><input id="${id}" data-f="${id}" data-sel inputmode="decimal" autocomplete="off" enterkeyhint="done" placeholder="${ph}" value="${val(n)}">${seg(s,CUR,cur)}</div>`;
+function openPay(id,i,part){const it=items.get(id),pt=part!=null?it.parts[part]:null,c=calc(it),need=pt?true:i<0&&(it.est||it.price==null)&&!c.byParts,kn=pt?pt.sum:it.price;sheet={k:'pay',id,i,part,need,cur:it.cur,n:kn};
+  const L=[...items.values()],b=w=>{const v=balance(w,L);return v?'есть '+two(v):''},v=i>=0?pair(it.pays[i].sum||0,it.pays[i].cur):c.rest;
+  show(esc(pt?pt.t:it.title),(need?`<div class="f"><label for="paysum">За сколько купили</label>${priceRow('paysum',kn,it.cur,'paycur')}<p class="eq" id="payeq"></p></div>`:v?`<p class="n" style="font-size:25px;margin:2px 4px 0;font-weight:600">${A(v)}</p><p class="n" style="font-size:17px;margin:0 4px;color:var(--ink2)">${R(v)}</p>`:'')+
+  `<div class="f"><span class="lb">Чьи это деньги</span><div class="pays3"><button class="me" id="pay-me" data-who="me">Мои деньги<small>${b('me')}</small></button><button class="mom" id="pay-mom" data-who="mom">Деньги мамы<small>${b('mom')}</small></button><button class="no" id="pay-all" data-who="">Вместе<small>пополам</small></button></div></div>`,'','Отмена');eqs()}
+
+function openItem(id,draft){const it=draft||items.get(id);if(!it)return;sheet={k:'item',id,d:clone(it),was:JSON.stringify(items.get(id)),p:-1};drawItem()}
+function drawItem(){const{d}=sheet,c=calc(d),y=dlg.querySelector('.bd')?.scrollTop||0,set=d.parts.length,keep=dlg.open&&sheet.drawn;sheet.drawn=1;
+  show(set?'Набор':'Покупка',`<div class="f" style="margin-top:4px"><input id="title" data-f="title" value="${esc(d.title)}" aria-label="Название" autocomplete="off" enterkeyhint="done"></div>
+  <div class="f"><label for="price">${set?'Цена за весь набор сразу, если покупаете вместе':'Цена'}</label>${priceRow('price',d.price,d.cur,'cur',set?'Не указана':'Пока не знаю')}<p class="eq" id="eq"></p></div>
   <div class="f"><span class="lb">Кто платит</span>${seg('who',WH,d.who)}</div>
-  <div class="f">${seg('nice',[['false','Нужно купить'],['true','Если хватит денег']],d.nice)}</div>
-  <div class="f" ${d.parts.length?'':'hidden'}><span class="lb">Что входит</span>${d.parts.map((p,i)=>`<div class="part ${cls(d.who)} ${p.done?'is-done':''}"><button class="tick" data-part="${i}" aria-label="Куплено: ${esc(p.t)}">${ring(0,p.done)}</button><input id="pt${i}" data-pt="${i}" value="${esc(p.t)}" aria-label="Название вещи" autocomplete="off"><span>${d.price==null?`<input id="ps${i}" data-ps="${i}" inputmode="decimal" autocomplete="off" placeholder="${sg}" value="${p.sum==null?'':esc(String(p.sum).replace('.',','))}" aria-label="Цена вещи"><small id="pq${i}"></small>`:''}</span><button class="ico" style="margin:2px 0 0;width:36px" data-pdelp="${i}" aria-label="Удалить: ${esc(p.t)}">${I.x}</button></div>`).join('')}<button class="lnk" id="addpart" data-addpart>+ Вещь</button></div>
-  ${P?`<div class="f"><span class="lb">Платежи частями</span>${d.pays.map((p,i)=>{return`<div class="pay ${cls(p.who)}"><div class="it" style="margin:0;border:0"><button class="tick" data-ppaid="${i}" aria-label="Оплачено">${ring(0,p.paid)}</button><button class="row" id="pr${i}" data-ped="${i}" aria-expanded="${sheet.p===i}"><span><b id="pw${i}"></b><small><i>${WHO[p.who]}</i></small></span><span class="r" id="pv${i}"></span></button></div>
-    ${sheet.p===i?`<div class="ed"><div class="pr"><input id="qs${i}" data-qs="${i}" inputmode="decimal" autocomplete="off" placeholder="Сумма" aria-label="Сумма платежа" value="${p.sum==null?'':esc(String(p.sum).replace('.',','))}">${seg('pcur',CUR,p.cur)}</div>${seg('pwho',WH,p.who)}${p.paid?'':`${seg('pmode',[['date','К дате'],['before','До доставки']],p.before!=null?'before':'date')}${p.before!=null?`<label class="lb">За сколько дней до доставки<input id="qb${i}" data-qb="${i}" inputmode="numeric" value="${p.before}"></label>`:`<input type="date" id="qd${i}" data-qd="${i}" value="${esc(p.date)}" aria-label="Оплатить до">`}`}<button class="lnk del" data-pdel="${i}">Убрать платеж</button></div>`:''}</div>`}).join('')}
-  <p class="tot" id="tot" hidden></p>
-  <button class="lnk" id="addpay" data-addpay>+ Задаток или платеж</button></div>`:''}
-  <div class="f" id="dueb"><label for="due">${d.pays.length?'Остальное оплатить до':'Оплатить до'}</label><input type="date" id="due" data-f="due" value="${esc(d.due)}"></div>
-  <details ${sheet.more?'open':''}><summary>Доставка, заметка, категория</summary>${d.parts.length?'':'<button class="lnk" id="mkparts" data-addpart>+ Список вещей внутри покупки</button>'}
-  <div class="f" style="margin-top:4px"><label for="delivery">Дата доставки</label><input type="date" id="delivery" data-f="delivery" value="${esc(d.delivery)}"></div>
-  <div class="f"><label for="note">Заметка или ссылка</label><textarea id="note" data-f="note" rows="2">${esc(d.note)}</textarea>${(d.note.match(/https:\/\/[^\s<>"']+/g)||[]).map(u=>`<a class="link" href="${esc(u)}" target="_blank" rel="noopener">${esc(u)}</a>`).join('')}</div>
-  <div class="f"><label for="cat">Категория</label><select id="cat" data-f="cat">${CATS.map(([k,t])=>`<option value="${k}" ${d.cat===k?'selected':''}>${t}</option>`).join('')}</select></div>
-  </details>
-  <div class="go stick"><button id="del" class="del" data-del>Удалить</button>${d.pays.some(p=>!p.paid)||(c.done&&!d.done)?'':`<button id="buy" data-buy>${d.done?'Снять отметку':'Куплено'}</button>`}<button class="main" id="ok" data-close>Готово</button></div>`);
-  dlg.scrollTop=y;eqs()}
-function eqs(){const{d}=sheet,c=calc(d);const e=$('#eq');if(e)e.textContent=d.price!=null?(d.est?'Примерно ':'')+two(pair(d.price,d.cur,d.done?d.rate:0))+(d.est?', впишите точную':''):c.byParts?(c.est?'Вместе примерно ':'Вместе ')+two(c.total):'';
-  d.pays.forEach((p,i)=>{const a=$('#pw'+i);if(!a)return;a.textContent=p.paid?(p.on?'оплачено '+dm(p.on):'оплачено'):dueText({date:payDate(d,p),before:p.before!=null?p.before:null})||'срок не указан';$('#pv'+i).innerHTML=nums(pair(p.sum||0,p.cur,p.paid?p.rate:0))});
-  const t=$('#tot'),n=d.pays.length;if(t){t.hidden=!(n&&(c.rest||c.over));t.textContent=c.rest?'Не расписано по платежам: '+two(c.rest):c.over?'Платежей больше цены на '+two(pair(c.over,d.cur)):''}
-  $('#dueb').hidden=d.done||(n>0&&!c.rest);
-  d.parts.forEach((p,i)=>{const x=$('#pq'+i);if(x)x.textContent=p.sum==null?'':(p.est?'~ ':'')+d.cur==='RUB'?A(pair(p.sum,'RUB')):R(pair(p.sum,'AZN'))})}
-let addText='';
-function openAdd(cat,set){const st=set&&items.get(set);sheet={k:'add',cat:cat||'',set:st?set:''};show(`${hd(st?'Добавить: '+esc(st.title):'Новая покупка')}<textarea id="q" rows="3" placeholder="Ковер 300 ман мама до 20 января" enterkeyhint="enter" aria-label="Что купить"></textarea><p class="tip">Пойму цену, валюту, кто платит и срок. Можно вставить целый список, каждая покупка с новой строки.</p><ul class="pv" id="pv"></ul>${st?'':`<div class="f"><select id="qcat" aria-label="Категория"><option value="">Категория: определить самой</option>${CATS.map(([k,t])=>`<option value="${k}" ${k===cat?'selected':''}>${t}</option>`).join('')}</select></div>`}<div class="go"><button class="main" id="addgo" data-addgo disabled>Добавить</button></div>`,true);const t=$('#q');t.value=addText;t.focus();preview()}
-const parsed=()=>addText.split('\n').filter(l=>l.replace(/[-*\s]/g,'')).map(l=>{const o=parseLine(l);if(sheet.cat)o.cat=sheet.cat;return o});
-function preview(){const L=parsed();$('#pv').innerHTML=L.slice(0,30).map(o=>`<li><b>${esc(o.title)}</b><small>${esc([sheet.set?'':CATS.find(c=>c[0]===o.cat)[1],o.price!=null?two(pair(o.price,o.cur)):'цена потом',sheet.set?'':WHO[o.who],o.done?'куплено':'',o.due?'до '+when(o.due):'',o.nice?'если хватит':''].filter(Boolean).join(' · '))}</small></li>`).join('');const b=$('#addgo');b.disabled=!L.length;b.textContent=L.length>1?`Добавить: ${L.length}`:'Добавить'}
-function openSet(){const L=[...items.values()],g=w=>{const v=balance(w,L),c=S.bal?.[w]?.cur||'AZN';return{sum:v?Math.round((c==='RUB'?v.r:v.a)*100)/100:null,cur:c}};sheet={k:'set',rate:S.rate,wedding:S.wedding,money:{me:g('me'),mom:g('mom')}};sheet.was=clone(sheet.money);drawSet()}
-function drawSet(){const s=sheet,b=(w,t)=>`<div class="f"><label for="m-${w}">${t}</label><div class="pr"><input id="m-${w}" data-m="${w}" inputmode="decimal" autocomplete="off" placeholder="Не указано" value="${s.money[w].sum==null?'':esc(String(s.money[w].sum).replace('.',','))}">${seg('m'+w,CUR,s.money[w].cur)}</div><p class="eq" id="mq-${w}"></p></div>`;
-  show(`${hd('Баланс и курс')}${b('me','Сколько сейчас есть у меня')}${b('mom','Сколько сейчас есть у мамы')}<p class="tip">Когда отмечаете оплату, баланс уменьшается сам. Если появились новые деньги, впишите, сколько стало.</p><div class="f"><label for="rate">Сколько рублей в 1 манате</label><input id="rate" data-rate inputmode="decimal" autocomplete="off" value="${esc(String(s.rate).replace('.',','))}"><p class="tip">Курс от ${esc(dm(S.rateDate))}. Оплаченное остается по курсу дня оплаты, пересчитывается только то, что впереди.</p></div><div class="f"><label for="wedding">День свадьбы</label><input type="date" id="wedding" data-w value="${esc(s.wedding)}"></div><div class="f"><span class="lb">Копия записей</span><div class="go" style="margin:0"><button id="exp" data-export>Сохранить копию</button><button id="imp" data-import>Загрузить копию</button></div><p class="tip">Записи хранятся только на этом телефоне. Сохраняйте копию в Файлы хотя бы раз в неделю.</p></div><div class="go"><button class="main" id="setok" data-close>Готово</button></div>`);mq()}
-function openImp(){sheet={k:'imp'};show(`${hd('Загрузить записи')}<p class="tip">Полная копия заменит записи, которые сейчас на страничке. Короткое обновление только дополнит их.</p><div class="go"><button class="main" id="pick" data-pick>Выбрать файл</button></div><input type="file" id="file" accept=".txt,.json,text/plain,application/json" hidden><div class="f"><label for="ptxt">Или вставьте сюда текст из файла</label><textarea id="ptxt" rows="3"></textarea></div><div class="go"><button id="impgo" data-impgo>Загрузить текст</button></div>`)}
-function doImp(t){const old=copy.raw();let c=0;try{c=copy.put(t.trim())}catch{toast('Не хватило места в памяти телефона');return}if(!c){toast('Это не похоже на копию записей');shut();return}shut();view='home';render();scrollTo(0,0);toast(c<0?'Записи обновлены':`Загружено: ${c} ${plural(c,'покупка','покупки','покупок')}`,'Отменить',()=>copy.back(old))}
+  ${d.pays.length?`<div class="f" id="payb"><span class="lb">Платежи частями</span><div class="gr" style="margin:0">${d.pays.map((p,i)=>`<div class="pay ${cls(p.who)}"><div class="it"><button class="tick" data-pp="${i}" aria-label="${p.paid?'Оплачено, снять отметку':'Отметить оплату'}">${ring(0,p.paid)}</button><button class="row" id="pr${i}" data-ped="${i}" aria-expanded="${sheet.p===i}"><span><b id="pw${i}"></b><small class="who">${WHO[p.who]}</small></span><span class="r" id="pv${i}"></span>${ic('go')}</button></div>
+    ${sheet.p===i?`<div class="ed">${`<div class="pr"><input id="qs${i}" data-qs="${i}" data-sel inputmode="decimal" autocomplete="off" enterkeyhint="done" placeholder="Сумма" aria-label="Сумма платежа" value="${val(p.sum)}">${seg('pcur',CUR,p.cur)}</div>`}${seg('pwho',WH,p.who)}${p.paid?'':seg('pmode',[['date','К дате'],['before','До доставки']],p.before!=null?'before':'date')+(p.before!=null?`<label class="lb">За сколько дней до доставки<input id="qb${i}" data-qb="${i}" inputmode="numeric" value="${p.before}"></label>`:`<input type="date" id="qd${i}" data-qd="${i}" value="${esc(p.date)}" aria-label="Оплатить до">`)}<button class="txt del" data-pdel="${i}">Убрать этот платеж</button></div>`:''}</div>`).join('')}<button class="add" id="addpay" data-addpay>${ic('plus')}Еще платеж</button></div><p class="eq" id="tot"></p></div>`:''}
+  <div class="gr"><div class="ln"><label for="cat">Раздел</label><select id="cat" data-f="cat">${CATS.map(([k,t])=>`<option value="${k}" ${d.cat===k?'selected':''}>${t}</option>`).join('')}</select></div>
+  <button class="ln" role="switch" aria-checked="${d.nice}" id="nice" data-nice><span>Только если хватит денег</span><span class="sw"></span></button>
+  <div class="ln" id="dueb"><label for="due">${d.pays.length?'Остальное оплатить до':'Оплатить до'}</label><input type="date" id="due" data-f="due" value="${esc(d.due)}"></div>
+  ${d.pays.length||d.delivery?`<div class="ln"><label for="delivery">Дата доставки</label><input type="date" id="delivery" data-f="delivery" value="${esc(d.delivery)}"></div>`:''}
+  ${!d.pays.length&&!(set&&d.price==null)&&!d.done?`<button class="add" id="addpay" data-addpay>${ic('plus')}Задаток или платежи частями</button>`:''}
+  ${set||d.done||d.pays.length?'':`<button class="add" id="mkset" data-mkset>${ic('plus')}Список вещей внутри</button>`}</div>
+  <div class="f"><label for="note">Заметка или ссылка</label><textarea id="note" data-f="note" rows="2">${esc(d.note)}</textarea>${(d.note.match(/https:\/\/[^\s<>"']+/g)||[]).map(u=>`<a class="link" href="${esc(u)}" target="_blank" rel="noopener">${esc(u)}</a>`).join('')}</div>`,
+  `${d.pays.some(p=>!p.paid)||c.done&&!d.done?'':`<button class="btn ${d.done?'alt':''}" id="buy" data-buy>${d.done?'Вернуть в список покупок':set?'Куплено все':'Куплено'}</button>`}<button class="txt del" id="del" data-del>${set?'Удалить весь набор':'Удалить покупку'}</button>`);
+  if(keep)dlg.querySelector('.bd').scrollTop=y;eqs()}
+
+function openPart(id,i){const it=items.get(id);if(!it||!it.parts[i])return;sheet={k:'part',id,i,d:clone(it.parts[i]),cur:it.cur};drawPart()}
+function drawPart(){const s=sheet,it=items.get(s.id),d=s.d;show(esc(it.title),`<div class="f" style="margin-top:4px"><input id="title" data-f="pt" value="${esc(d.t)}" aria-label="Название" autocomplete="off" enterkeyhint="done"></div>${it.price==null?`<div class="f"><label for="psum">Цена</label>${priceRow('psum',d.sum,s.cur,'partcur','Пока не знаю')}<p class="eq" id="eq"></p></div><div class="f"><span class="lb">Кто платит</span>${seg('ptw',WH,pw(it,d))}</div>`:'<p class="tip" style="margin:10px 4px">Цена указана за весь набор сразу.</p>'}`,
+  `<button class="btn ${d.done?'alt':''}" id="buy" data-buypart>${d.done?'Вернуть в список покупок':'Куплено'}</button><button class="txt del" id="del" data-delpart>Удалить вещь</button>`);eqs()}
+
+/* Подписи в окне пересчитываются на месте, поля не перерисовываются */
+function eqs(){const s=sheet;if(!s)return;const e=$('#eq');
+  if(s.k==='pay'){const x=$('#payeq');if(x)x.textContent=s.n==null?'':two(pair(s.n,s.cur))}
+  else if(s.k==='add'){const o=draftAdd(),x=$('#addeq');if(x)x.textContent=o.price!=null?two(pair(o.price,o.cur))+(o.smart?', '+WHO[o.who]:''):'';$('#addgo').disabled=!o.title}
+  else if(s.k==='bal'){const n=s.n;if(e)e.textContent=n==null?'':s.mode==='add'?`Станет ${two(sum([s.now||zero(),pair(n,s.cur)]))}`:two(pair(n,s.cur))}
+  else if(s.k==='part'){if(e)e.textContent=s.d.sum==null?'':(s.d.est?'Примерно ':'')+two(pair(s.d.sum,s.cur,s.d.done?s.d.rate:0))}
+  else if(s.k==='item'){const d=s.d,c=calc(d);if(e)e.textContent=d.price!=null?(d.est?'Примерно ':'')+two(pair(d.price,d.cur,d.done?d.rate:0)):c.byParts?(c.est?'По вещам выходит ~ ':'По вещам выходит ')+two(c.total):'';
+    d.pays.forEach((p,i)=>{const a=$('#pw'+i);if(!a)return;const s=p.paid?(p.on?'оплачено '+dm(p.on):'оплачено'):dueText({date:payDate(d,p),before:p.before})||'срок не указан';a.textContent=s[0].toUpperCase()+s.slice(1);$('#pv'+i).innerHTML=nn(pair(p.sum||0,p.cur,p.paid?p.rate:0))});
+    const t=$('#tot'),n=d.pays.length;if(t)t.textContent=c.rest?'Не расписано по платежам: '+two(c.rest):c.over?'Платежей больше цены на '+two(pair(c.over,d.cur)):'';
+    $('#dueb').hidden=d.done||n>0&&!c.rest}}
+
+/* Добавление: простая форма или список */
+function openAdd(cat,set){const st=set&&items.get(set);sheet={k:'add',cat:cat||'',auto:!cat,set:st?set:'',who:st?st.who:'',cur:'AZN',n:null,t:'',list:false};drawAdd();$('#at').focus()}
+function drawAdd(){const s=sheet,st=s.set&&items.get(s.set);
+  show(st?esc(st.title)+': новая вещь':'Новая покупка',s.list?`<div class="f" style="margin-top:4px"><textarea id="q" rows="5" placeholder="Ковер 300 ман мама&#10;Шторы 12000 руб до 20 января&#10;Подушки" aria-label="Список покупок">${esc(addText)}</textarea><p class="tip" style="margin:8px 4px">Каждая ${st?'вещь':'покупка'} с новой строки. Цену, валюту, кто платит и срок можно писать сразу.</p><ul class="pv" id="pv"></ul></div>`:
+  `<div class="f" style="margin-top:4px"><input id="at" data-f="at" placeholder="Что купить" value="${esc(s.t)}" aria-label="Что купить" autocomplete="off" enterkeyhint="next"></div><div class="f"><label for="asum">Цена, если знаете</label>${priceRow('asum',s.n,s.cur,'addcur')}<p class="eq" id="addeq"></p></div>${st?'':`<div class="f"><span class="lb">Раздел</span><div class="chips">${CATS.map(([k,t])=>`<button type="button" data-seg="addcat" data-v="${k}" aria-pressed="${s.cat===k}">${t}</button>`).join('')}</div></div>`}<div class="f"><span class="lb">Кто платит</span>${seg('addwho',WH,s.who)}</div>`,
+  `<button class="btn" id="addgo" data-addgo disabled>Добавить</button><button class="txt" id="aslist" data-aslist>${s.list?'Добавить одну':'Вставить списком'}</button>`,'Отмена');s.list?preview():eqs()}
+/* Если цену написали прямо в названии, понимаем и так */
+function draftAdd(){const s=sheet,t=s.t.trim();if(s.n==null&&/\d\s*(тыс|к)?\.?\s*(₼|azn|ман|₽|rub|руб|р(\.|\s|$))/i.test(t)){const o=parseLine(t);if(o.price!=null)return{...o,cat:s.auto||!s.cat?o.cat:s.cat,who:o.who||s.who,smart:true}}return{title:t?t[0].toUpperCase()+t.slice(1):'',price:s.n,cur:s.cur,who:s.who,cat:s.cat||guessCat(t),due:'',note:'',nice:false,done:false}}
+const parsed=()=>addText.split('\n').filter(l=>l.replace(/[-*\s]/g,'')).map(l=>{const o=parseLine(l);if(sheet.cat&&!sheet.auto)o.cat=sheet.cat;return o});
+function preview(){const L=parsed();$('#pv').innerHTML=L.slice(0,40).map(o=>`<li><b>${esc(o.title)}</b><small>${esc([sheet.set?'':catName(o.cat),o.price!=null?two(pair(o.price,o.cur)):'цена потом',sheet.set?'':WHO[o.who],o.done?'куплено':'',o.due?'до '+when(o.due):'',o.nice?'если хватит':''].filter(Boolean).join(' · '))}</small></li>`).join('');const b=$('#addgo');b.disabled=!L.length;b.textContent=L.length>1?`Добавить: ${L.length}`:'Добавить'}
+function doAdd(){const s=sheet,L=s.list?parsed():[draftAdd()].filter(o=>o.title);if(!L.length)return;const t=Date.now();
+  if(s.set){const old=items.get(s.set),it=clone(old),own=s.list?/(^|\s)(я|мои|мама|мамины|деньги\s+мамы|вместе|пополам)(\s|$)/i.test(addText):true;
+    for(const o of L){const v=o.price!=null?pair(o.price,o.cur):null,p={t:o.title,sum:v?Math.round((it.cur==='RUB'?v.r:v.a)*100)/100:null,est:false,done:o.done,inc:false,w:own&&o.who!==it.who?o.who:null,rate:null,on:'',at:0,m:null};if(p.done)stamp(p,v,pw(it,p));it.parts.push(p)}
+    if(it.done){it.done=false;wipe(it)}addText='';sheet=null;shut();put(s.set,it);undo(s.set,old,L.length>1?`Добавлено: ${L.length}`:`${L[0].title}: добавлено`);return}
+  const ids=L.map((o,i)=>{const id=newId()+i,x=norm({...o,created:t+i});if(x.done){const v=x.price!=null?pair(x.price,x.cur):null;stamp(x,v,x.who)}put(id,x);return id});addText='';sheet=null;shut();
+  toast(L.length>1?`Добавлено: ${L.length}`:`${L[0].title}: добавлено в "${catName(L[0].cat)}"`,'Отменить',()=>ids.forEach(i=>put(i,null)))}
+
+/* Баланс и курс */
+function openBal(w){const v=balance(w,[...items.values()]),cur=S.bal?.[w]?.cur||'AZN';sheet={k:'bal',w,cur,now:v,mode:'set',n:v?Math.round((cur==='RUB'?v.r:v.a)*100)/100:null};drawBal()}
+function drawBal(){const s=sheet;show(WALLET[s.w],`${s.now?`<div class="f" style="margin-top:4px">${seg('balmode',[['set','Сколько есть'],['add','Пополнить']],s.mode)}</div>`:''}<div class="f"><label for="bsum">${s.mode==='add'?'Сколько добавилось':'Сколько есть сейчас'}</label>${priceRow('bsum',s.n,s.cur,'balcur')}<p class="eq" id="eq"></p></div><p class="tip" style="margin:4px">Когда отмечаете оплату, баланс уменьшается сам.</p>`,'<button class="btn" id="balok" data-balok>Сохранить</button>','Отмена');eqs()}
+const early=()=>!setOk&&(toast('Записи еще загружаются, попробуйте через секунду'),true);
+function saveBal(){if(early())return;const s=sheet,old=clone(S);if(s.n==null&&s.mode==='add')return;let n=s.n;if(s.mode==='add'){const v=sum([s.now||zero(),pair(s.n,s.cur)]),c=S.bal?.[s.w]?.cur||'AZN';s.cur=c;n=Math.round((c==='RUB'?v.r:v.a)*100)/100}
+  S={...S,bal:{...S.bal,[s.w]:n==null?null:{sum:n,cur:s.cur,at:Date.now()}}};sheet=null;shut();putS();toast(n==null?`${WALLET[s.w]}: убрано`:`${WALLET[s.w]}: ${two(pair(n,s.cur))}`,'Отменить',()=>{S=old;putS()})}
+function setRate(n){if(!n||n===S.rate||early())return;const t=today();S={...S,rate:n,rateDate:t};putS();for(const[id,o]of[...items]){const it=clone(o);let ch=false;const up=p=>{if(p.on===t&&p.rate){p.rate=n;ch=true}};up(it);it.pays.forEach(up);it.parts.forEach(up);if(ch)put(id,it)}toast(`Курс: 1${NB}₼ = ${f(n,4)}${NB}₽`)}
+
+/* Копия записей (только отдельная версия) */
+function openImp(){sheet={k:'imp'};show('Загрузить записи',`<p class="tip" style="margin:0 4px 12px">Полная копия заменит записи, которые сейчас на страничке. Короткое обновление только дополнит их.</p><button class="btn" id="pick" data-pick>Выбрать файл</button><input type="file" id="file" accept=".txt,.json,text/plain,application/json" hidden><div class="f"><label for="ptxt">Или вставьте сюда текст</label><textarea id="ptxt" rows="4"></textarea></div>`,'<button class="btn alt" id="impgo" data-impgo>Загрузить текст</button>','Отмена')}
+function doImp(t){const old=copy.raw();let c=0;try{c=copy.put(t.trim())}catch{toast('Не хватило места в памяти телефона');return}sheet=null;shut();if(!c){toast('Это не похоже на копию записей');return}go('main');toast(c<0?'Записи обновлены':`Загружено: ${c} ${plural(c,'покупка','покупки','покупок')}`,'Отменить',()=>copy.back(old))}
 async function doExp(){const n='Свадьба копия '+today()+'.txt',fl=new File([copy.get()],n,{type:'text/plain'});if(navigator.canShare?.({files:[fl]})){try{await navigator.share({files:[fl]})}catch{}return}const a=document.createElement('a');a.href=URL.createObjectURL(fl);a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
-const mq=()=>['me','mom'].forEach(w=>{const m=sheet.money[w];$('#mq-'+w).textContent=m.sum==null?'':two(pair(m.sum,m.cur,sheet.rate))});
 
-function commit(){const s=sheet;sheet=null;document.documentElement.style.overflow='';if(!s)return;
-  if(s.k==='item'&&!s.gone){const d=s.d;d.title=d.title.trim()||'Покупка';d.parts=d.parts.filter(p=>p.t.trim()||p.sum!=null);d.pays=d.pays.filter(p=>p.sum);if(d.done&&!d.rate&&d.price!=null)d.rate=S.rate;if(d.done&&d.pays.some(p=>!p.paid))d.done=false;if(JSON.stringify(d)!==s.was)put(s.id,d)}
-  if(s.k==='part'&&!s.gone){const old=items.get(s.id),d=s.d;d.t=d.t.trim()||'Вещь';if(old&&JSON.stringify(old.parts[s.i])!==JSON.stringify(d)){const it=clone(old);it.parts[s.i]=d;put(s.id,it)}}
-  if(s.k==='set'){const nw={...S,wedding:s.wedding,bal:clone(S.bal||{})};for(const w of['me','mom'])if(JSON.stringify(s.money[w])!==JSON.stringify(s.was[w]))nw.bal[w]=s.money[w].sum==null?null:{...s.money[w],at:Date.now()};if(s.rate&&s.rate!==S.rate){const t=today();nw.rate=s.rate;nw.rateDate=t;S=nw;
-      for(const[id,o]of[...items]){const it=clone(o);let ch=false;const up=p=>{if(p.on===t&&p.rate){p.rate=s.rate;ch=true}};up(it);it.pays.forEach(up);it.parts.forEach(up);if(ch)put(id,it)}}
-    if(JSON.stringify(nw)!==JSON.stringify(back)){S=nw;putS()}}}
-const shut=()=>{commit();dlg.close()};
-dlg.addEventListener('close',()=>{if(!dlg.open)commit()});
-dlg.addEventListener('click',e=>{if(e.target===dlg)shut()});
+/* Сохранение окна при закрытии */
+function commit(){const s=sheet;sheet=null;if(!s||s.gone)return;
+  if(s.k==='item'){const d=s.d;d.title=d.title.trim()||'Покупка';d.pays=d.pays.filter(p=>p.sum);if(d.done&&!d.rate&&d.price!=null)d.rate=S.rate;if(d.done&&d.pays.some(p=>!p.paid)){d.done=false;wipe(d)}if(items.has(s.id)&&JSON.stringify(d)!==s.was)put(s.id,d)}
+  if(s.k==='part'){const old=items.get(s.id),d=s.d;d.t=d.t.trim()||'Вещь';if(old&&old.parts[s.i]&&JSON.stringify(old.parts[s.i])!==JSON.stringify(d)){const it=clone(old);it.parts[s.i]=d;put(s.id,it)}}}
 
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset;
-  if(a.view){view=a.view;if(a.view==='list'){filter='all';tab='left'}render();scrollTo(0,0)}
-  else if(a.filter){filter=a.filter;if(view!=='list')tab='left';view='list';render();scrollTo(0,0)}
-  else if(a.tab){tab=a.tab;render();scrollTo(0,0)}
-  else if(a.ptick)tapPart(a.ptick,+a.i);
-  else if(a.popen)openPart(a.popen,+a.i);
-  else if('pdelone'in a){const{id,i}=sheet,old=items.get(id),it=clone(old);sheet.gone=true;shut();it.parts.splice(i,1);put(id,it);undo(id,old,`${old.parts[i].t}: удалено`)}
-  else if('pbuy'in a){const{id,i}=sheet;shut();tapPart(id,i)}
-  else if('import'in a){if(sheet)shut();openImp()}
-  else if('export'in a)doExp();
-  else if('pick'in a)$('#file').click();
-  else if('impgo'in a)doImp($('#ptxt').value);
-  else if('add'in a){if(ready)openAdd(a.add,a.set)}
-  else if('settings'in a){if(setOk){back=clone(S);openSet()}}
-  else if(a.open)openItem(a.open);
-  else if(a.tick)tapTick(a.tick);
-  else if(a.paid)tapPay(a.paid,+a.i);
-  else if('close'in a)shut();
-  else if('who'in a){const s=sheet;let v=null;if(s.need){v=num($('#paysum').value)}sheet=null;shut();s.part!=null?doPart(s.id,s.part,a.who,v,s.cur):doPay(s.id,s.i,a.who,v,s.cur)}
-  else if('addgo'in a){const L=parsed(),t=Date.now();if(!L.length)return;if(sheet.set){const id=sheet.set,old=items.get(id),it=clone(old),own=/(^|\s)(я|мои|мама|мамины|деньги\s+мамы|вместе|пополам)(\s|$)/i.test(addText);for(const o of L){const v=o.price!=null?pair(o.price,o.cur):null,p={t:o.title,sum:v?Math.round((it.cur==='RUB'?v.r:v.a)*100)/100:null,est:false,done:o.done,w:own?o.who:null,rate:null,on:'',at:0,m:null};if(p.done)stamp(p,v,pw(it,p));it.parts.push(p)}addText='';shut();put(id,it);undo(id,old,L.length>1?`Добавлено: ${L.length}`:`${L[0].title}: добавлено`);return}const ids=L.map((o,i)=>{const id=newId();put(id,norm({...o,created:t+i,on:o.done?today():'',rate:o.done?S.rate:null,at:o.done?t:0}));return id});addText='';shut();toast(L.length>1?`Добавлено: ${L.length}`:`${L[0].title}: добавлено`,'Отменить',()=>ids.forEach(i=>put(i,null)))}
-  else if(a.seg)pick(a.seg,a.v);
-  else if(sheet?.k==='item'){const d=sheet.d;
-    if('part'in a){const p=d.parts[a.part];p.done=!p.done;p.inc=p.done&&d.price!=null;p.done?stamp(p,pair(p.sum||0,d.cur),pw(d,p)):wipe(p);if(p.done&&p.est){p.est=false;drawItem();const x=$('#ps'+a.part);if(x){x.focus();x.select()}return}}
-    else if('pdelp'in a)d.parts.splice(+a.pdelp,1);
-    else if('addpart'in a){d.parts.push({t:'',sum:null,est:false,done:false,w:null,rate:null,on:'',at:0,m:null});drawItem();$('#pt'+(d.parts.length-1)).focus();return}
-    else if('addpay'in a){d.pays.push({sum:null,cur:d.cur,who:d.who,paid:false,date:'',before:null,rate:null,on:''});sheet.p=d.pays.length-1;drawItem();$('#qs'+sheet.p).focus();return}
-    else if('ppaid'in a){const p=d.pays[a.ppaid];p.paid=!p.paid;p.paid?stamp(p,pair(p.sum||0,p.cur),p.who):wipe(p);if(p.paid&&!p.who)sheet.p=+a.ppaid}
-    else if('ped'in a)sheet.p=sheet.p===+a.ped?-1:+a.ped;
-    else if('pdel'in a){d.pays.splice(+a.pdel,1);sheet.p=-1}
-    else if('del'in a){const id=sheet.id,old=items.get(id);sheet.gone=true;shut();put(id,null);undo(id,old,'Удалено');return}
-    else if('buy'in a){const id=sheet.id;shut();const n=items.get(id);n.done||n.parts.length&&n.price==null?buyAll(id):tapTick(id);return}
+/* Нажатия */
+$('#nav').addEventListener('click',()=>page==='prices'||page in WP?go(from==='prices'||from in WP?'main':from,true):drawer(!opened));
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.id==='nav')return;const a=b.dataset,s=sheet;
+  const f=document.activeElement;if(f&&main.contains(f)&&f.matches('input'))f.blur();
+  if(a.act){if(ready||a.act==='close')act[a.act]?.(a,b);return}
+  if(!s)return;
+  if('who'in a){const n=s.need?s.n:null;sheet=null;shut();s.part!=null?payPart(s.id,s.part,a.who,n,s.cur):payItem(s.id,s.i,a.who,n,s.cur);return}
+  if(a.seg){pick(a.seg,a.v);return}
+  if('addgo'in a)return doAdd();if('aslist'in a){s.list=!s.list;if(s.list&&s.t&&!addText)addText=s.t;drawAdd();$(s.list?'#q':'#at').focus();return}
+  if('balok'in a)return saveBal();if('pick'in a)return $('#file').click();if('impgo'in a)return doImp($('#ptxt').value);
+  if(s.k==='part'){if('delpart'in a){const old=items.get(s.id),it=clone(old),t=old.parts[s.i].t;s.gone=true;shut();it.parts.splice(s.i,1);put(s.id,it);undo(s.id,old,`${t}: удалено`)}else if('buypart'in a){const{id,i}=s;shut();act.partTick({id,i})}return}
+  if(s.k==='item'){const d=s.d;
+    if('nice'in a){d.nice=!d.nice;b.setAttribute('aria-checked',d.nice);return}
+    if('addpay'in a){d.pays.push({sum:null,cur:d.cur,who:d.who,paid:false,date:'',before:null,rate:null,on:'',at:0,m:null});s.p=d.pays.length-1;drawItem();$('#qs'+s.p).focus();return}
+    if('pp'in a){const p=d.pays[a.pp];p.paid=!p.paid;p.paid?stamp(p,pair(p.sum||0,p.cur),p.who):wipe(p);if(p.paid&&!p.who)s.p=+a.pp}
+    else if('ped'in a)s.p=s.p===+a.ped?-1:+a.ped;else if('pdel'in a){d.pays.splice(+a.pdel,1);s.p=-1}
+    else if('mkset'in a){const id=s.id;shut();openAdd('',id);sheet.list=true;addText='';drawAdd();$('#q').focus();return}
+    else if('del'in a){const old=items.get(s.id);s.gone=true;shut();put(s.id,null);undo(s.id,old,`${old.title}: удалено`);return}
+    else if('buy'in a){const id=s.id;shut();const n=items.get(id);if(n.done)unItem(id);else if(n.parts.length&&n.price==null){const it=clone(n);it.parts.forEach(p=>{if(!p.done){p.done=true;p.est=false;stamp(p,pair(p.sum||0,it.cur),pw(it,p))}});put(id,it);undo(id,n,`${n.title}: куплено все`)}else act.pay({id,i:-1});return}
     else return;drawItem()}});
-function buyAll(id){const old=items.get(id),it=clone(old);if(it.done)return tapTick(id);it.parts.forEach(p=>{if(!p.done){p.done=true;p.est=false;stamp(p,pair(p.sum||0,it.cur),pw(it,p))}});put(id,it);undo(id,old,'Отмечено все')}
+const press=(k,v)=>dlg.querySelectorAll(`[data-seg=${k}]`).forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
 function pick(k,v){const s=sheet,d=s.d;
-  if(k==='ptw'){d.w=v;drawPart();return}
-  if(k==='paycur'){s.cur=v;dlg.querySelectorAll('[data-seg=paycur]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));payeq();return}
-  if(k==='mme'||k==='mmom'){s.money[k.slice(1)].cur=v;drawSet();return}
-  if(k==='cur')d.cur=v;else if(k==='nice')d.nice=v==='true';
-  else if(k==='who'){const o=d.who;d.who=v;d.pays.forEach(p=>{if(!p.paid&&p.who===o)p.who=v})}
-  else{const p=d.pays[s.p];if(k==='pcur')p.cur=v;if(k==='pwho')p.who=v;if(k==='pmode'){if(v==='before'){p.before=3;p.date='';s.more=true}else p.before=null}}
-  drawItem()}
-const payeq=()=>{const n=num($('#paysum').value);$('#payeq').textContent=n==null?'':two(pair(n,sheet.cur))};
-dlg.addEventListener('toggle',e=>{if(e.target.tagName==='DETAILS'&&sheet)sheet.more=e.target.open},true);
-dlg.addEventListener('input',e=>{const t=e.target,a=t.dataset,s=sheet;if(!s)return;
-  if(t.id==='q'){addText=t.value;preview()}else if(t.id==='qcat'){s.cat=t.value;preview()}else if(t.id==='paysum')payeq();
-  else if('rate'in a){s.rate=num(t.value)||S.rate;mq()}else if('w'in a)s.wedding=t.value;else if(a.m){s.money[a.m].sum=num(t.value);mq()}
-  else if(a.pp){if(a.pp==='t')s.d.t=t.value;else{s.d.sum=num(t.value);s.d.est=false;ppeq()}}
-  else if(s.k==='item'){const d=s.d;if(a.f==='price'){d.price=num(t.value);d.est=false}else if(a.f)d[a.f]=t.value;else if(a.pt)d.parts[a.pt].t=t.value;else if(a.ps){d.parts[a.ps].sum=num(t.value);d.parts[a.ps].est=false}else if(a.qs)d.pays[a.qs].sum=num(t.value);else if(a.qd)d.pays[a.qd].date=t.value;else if(a.qb)d.pays[a.qb].before=Math.round(num(t.value)||0);eqs()}});
-/* Поля цен у вещей появляются и прячутся, когда цена за все введена; ждем конца нажатия, чтобы не потерять его */
-let down=false;addEventListener('pointerdown',()=>down=true,true);for(const x of['pointerup','pointercancel'])addEventListener(x,()=>setTimeout(()=>down=false,40),true);
-const later=()=>down?setTimeout(later,60):sheet?.k==='item'&&(()=>{const k=document.activeElement?.id;drawItem();if(k&&$('#'+k))$('#'+k).focus({preventScroll:true})})();
-dlg.addEventListener('change',e=>{if(e.target.id==='file'){const x=e.target.files[0];if(x)x.text().then(doImp);return}if(e.target.dataset.f==='price'&&sheet?.d?.parts.length)setTimeout(later,0)});
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ready)render()});
+  if(k==='paycur'||k==='addcur'||k==='balcur'){s.cur=v;press(k,v);eqs();return}
+  if(k==='partcur'){s.cur=v;press(k,v);partSum();eqs();return}
+  if(k==='addcat'){s.cat=v;s.auto=false;press(k,v);return}if(k==='addwho'){s.who=v;press(k,v);eqs();return}
+  if(k==='balmode'){s.mode=v;const w=s.now,c=s.cur;s.n=v==='add'?null:w?Math.round((c==='RUB'?w.r:w.a)*100)/100:null;drawBal();return}
+  if(k==='ptw'){d.w=v;press(k,v);return}
+  if(k==='cur'){d.cur=v;press(k,v);eqs();return}
+  if(k==='who'){const o=d.who;d.who=v;d.pays.forEach(p=>{if(!p.paid&&p.who===o)p.who=v});if(d.pays.length)drawItem();else press(k,v);return}
+  const p=d.pays[s.p];if(k==='pcur')p.cur=v;if(k==='pwho')p.who=v;if(k==='pmode'){if(v==='before'){p.before=3;p.date=''}else p.before=null}drawItem()}
+/* Цена вещи хранится в валюте набора: если вписали в другой, пересчитываем */
+function partSum(){const s=sheet,it=items.get(s.id),n=num($('#psum').value);s.d.sum=n==null?null:s.cur===it.cur?n:Math.round((it.cur==='RUB'?pair(n,s.cur).r:pair(n,s.cur).a)*100)/100;s.d.est=false}
 
-/* Запуск: подписка на записи, без записи данных при загрузке */
+/* Ввод */
+document.addEventListener('focusin',e=>{if('sel'in e.target.dataset)setTimeout(()=>{try{e.target.select()}catch{}},0)});
+document.addEventListener('input',e=>{const t=e.target,a=t.dataset,s=sheet;
+  if(t.id==='find'){find=t.value;$('#found').innerHTML=V.found(model());return}
+  if(a.price){const x=items.get(a.price),n=num(t.value),i=+a.i,o=i<0?x?.price:x?.parts[i]?.sum;if(x)$(`#pe-${CSS.escape(a.price)}-${a.i}`).textContent=n!=null?two(pair(n,x.cur)):o==null?'нет цены':'~ '+two(pair(o,x.cur));return}
+  if(!s)return;const n=num(t.value);
+  if(t.id==='q'){addText=t.value;preview()}
+  else if(a.f==='paysum'||a.f==='bsum'||a.f==='asum'){s.n=n;eqs()}
+  else if(a.f==='at'){s.t=t.value;if(s.auto&&!s.set){s.cat=t.value.trim()?guessCat(t.value):'';press('addcat',s.cat)}eqs()}
+  else if(a.f==='pt')s.d.t=t.value;else if(a.f==='psum'){partSum();eqs()}
+  else if(s.k==='item'){const d=s.d;if(a.f==='price'){d.price=n;d.est=false}else if(a.f)d[a.f]=t.value;else if(a.qs)d.pays[a.qs].sum=n;else if(a.qd)d.pays[a.qd].date=t.value;else if(a.qb)d.pays[a.qb].before=Math.round(n||0);eqs()}});
+document.addEventListener('change',e=>{const t=e.target,a=t.dataset;
+  if(t.id==='file'){const x=t.files[0];if(x)x.text().then(doImp);return}
+  if(a.price){const n=num(t.value),old=items.get(a.price),i=+a.i;if(n==null||!old)return;const it=clone(old);if(i<0){it.price=n;it.est=false}else{it.parts[i].sum=n;it.parts[i].est=false}put(a.price,it);return}
+  if(a.set==='rate')setRate(num(t.value));if(a.set==='wedding'&&!early()){S={...S,wedding:t.value};putS()}});
+document.addEventListener('keydown',e=>{if(e.key!=='Enter'||e.target.tagName!=='INPUT')return;e.preventDefault();if(e.target.id==='at')$('#asum').focus();else if(e.target.id==='asum'){if(!$('#addgo').disabled)doAdd()}else if(e.target.id==='bsum')saveBal();else e.target.blur()});
+document.addEventListener('focusout',()=>setTimeout(()=>{const a=document.activeElement;if(dirty&&!(a&&main.contains(a)&&a.matches('input'))){const y=scrollY;render();scrollTo(0,y)}},60));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ready){render();fresh()}});
+addEventListener('hashchange',()=>{const p=location.hash.slice(1)||'main';if(known(p)&&p!==page)go(p)});
+
+/* Новая версия странички подхватывается сама (только отдельная версия) */
+let lastCheck=0;async function fresh(){if(!LOCAL||!navigator.onLine||Date.now()-lastCheck<3e5)return;lastCheck=Date.now();
+  try{const t=await(await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'})).text(),v=t.match(/const VER='([^']+)'/)?.[1];if(!v||v===VER||sessionStorage.getItem('up')===v)return;sessionStorage.setItem('up',v);await fetch(location.pathname,{cache:'reload'});if(sheet||opened||main.contains(document.activeElement))toast('Есть новая версия странички','Обновить',()=>location.reload());else location.reload()}catch{}}
+
+/* Запуск: подписка на записи, при загрузке ничего не записываем */
 async function start(d){
-  if(d?.view){view=d.view;filter=d.filter||'all';tab=d.tab||'left'}addText=d?.q||'';
+  const h=location.hash.slice(1);if(known(h))page=h;if(d?.page){page=d.page;fold=d.fold||{}}addText=d?.q||'';render(true);
   const wait=setTimeout(()=>{if(!ready){msg='Нет связи. Записи появятся, как только интернет вернется.';render()}else toast('Нет связи, записи могли устареть')},10000);
   db=window.claude?.use?await claude.use('db').catch(()=>null):null;
-  if(!db){clearTimeout(wait);msg='Не получилось открыть записи.';render();return}
+  if(!db){clearTimeout(wait);msg=LOCAL?'Не получилось открыть записи.':'Войдите в Claude, чтобы открыть записи.';render();return}
   const err=()=>{clearTimeout(wait);if(ready)toast('Связь потеряна, откройте страницу заново');else{msg='Записи сейчас недоступны. Откройте страницу заново.';render()}};
   let once=true;
   db.doc('settings/main').onSnapshot(s=>{if(s.exists&&!q.has('settings/main')&&!busy.has('settings/main')){const x=s.data();S={rate:x.rate>0?x.rate:S.rate,rateDate:x.rateDate||S.rateDate,wedding:x.wedding||'',bal:clone(x.bal||{})}}if(!s.metadata?.fromCache)setOk=true;if(ready)render()},err);
-  db.collection('items').onSnapshot(s=>{if(!s.metadata?.fromCache)clearTimeout(wait);if(s.empty&&s.metadata?.fromCache)return;lastI=s;ready=true;apply();if(once){once=false;if(d?.draft&&items.has(d.id))openItem(d.id,d.draft);else if(addText)openAdd()}},err)}
-const hot=window.claude?.hot;hot?.snapshot?.(()=>({view,filter,tab,q:addText,id:sheet?.k==='item'?sheet.id:'',draft:sheet?.k==='item'?sheet.d:null}));
+  db.collection('items').onSnapshot(s=>{if(!s.metadata?.fromCache)clearTimeout(wait);if(s.empty&&s.metadata?.fromCache)return;lastI=s;ready=true;apply();if(once){once=false;render(true);if(d?.draft&&items.has(d.id))openItem(d.id,d.draft);setTimeout(fresh,1500)}},err)}
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({page,fold,q:addText,id:sheet?.k==='item'?sheet.id:'',draft:sheet?.k==='item'?sheet.d:null}));
 hot?.ready?hot.ready(start):start(hot?.data??{});
 }
+
 </script>
 </body></html>
